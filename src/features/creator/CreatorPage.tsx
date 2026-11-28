@@ -21,6 +21,7 @@ import {
 import { joinTags, parseTags } from "@/core/tags";
 import { t } from "@/i18n";
 import { Field } from "@/components/ui/Field";
+import { ActionBar } from "@/components/ui/ActionBar";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { useConfirm } from "@/components/ui/ConfirmProvider";
 import { Segmented } from "@/components/ui/Segmented";
@@ -284,7 +285,7 @@ export function CreatorPage() {
         onFocus={(e) => e.currentTarget.select()}
       />
 
-      <div className="mt-4 flex flex-wrap items-center gap-2.5 border border-line px-3 py-3 on-dark rounded-xl bg-paper text-ink sm:sticky sm:bottom-0 sm:z-[4] print:hidden">
+      <ActionBar className="mt-4 sm:sticky sm:bottom-2 sm:z-[4] print:hidden">
         <CopyButton
           text={prompt}
           label={t("creator.copy")}
@@ -317,7 +318,7 @@ export function CreatorPage() {
           <Eraser size={18} aria-hidden="true" />
           {t("creator.clearAll")}
         </button>
-      </div>
+      </ActionBar>
 
       <ol className="mt-5 grid gap-3 sm:grid-cols-3">
         {(["creator.step1", f.inputMode === "none" ? "creator.step2None" : f.inputMode === "text" ? "creator.step2Text" : "creator.step2", "creator.step3"] as const).map((k, i) => (

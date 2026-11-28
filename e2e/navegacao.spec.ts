@@ -11,6 +11,38 @@ test.describe("navegação e visual", () => {
     await expect(page.locator("footer").getByRole("link", { name: "Dados e backup" })).toBeVisible();
   });
 
+  test("menu: bandeja sem contorno, 'Dados' em âmbar e traço no hover", async ({ page }) => {
+    await page.goto("/");
+    const dados = page.locator("header nav").getByRole("link", { name: "Dados" });
+    const imp = page.locator("header nav").getByRole("link", { name: "Importar" });
+    await expect(dados).toBeVisible();
+    const css = (l: typeof dados, prop: string) => l.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
+    expect(await css(imp, "border-top-width")).toBe("0px");
+    expect(await css(dados, "background-color")).not.toBe(await css(imp, "background-color"));
+    expect(await css(imp, "background-size")).toMatch(/^0(px|%) /);
+    await imp.hover();
+    await page.waitForTimeout(450);
+    expect(await css(imp, "background-size")).not.toMatch(/^0(px|%) /);
+  });
+
+  test("rodapé tem o link do GitHub para o repositório", async ({ page }) => {
+    await page.goto("/");
+    const gh = page.locator("footer").getByRole("link", { name: /GitHub/ });
+    await expect(gh).toHaveAttribute("href", "https://github.com/ferupin/ganbaritto");
+    await expect(gh).toHaveAttribute("rel", /noopener/);
+  });
+
+  test("barra de ações: sombra só enquanto flutua e some ao encaixar", async ({ page }) => {
+    await page.setViewportSize({ width: 1100, height: 500 });
+    await page.goto("/criar");
+    const bar = page.getByTestId("action-bar");
+    await expect(bar).toHaveAttribute("data-floating", "true");
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(bar).toHaveAttribute("data-floating", "false");
+    await page.waitForTimeout(450);
+    expect(await bar.evaluate((el) => getComputedStyle(el).boxShadow)).toMatch(/^(none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/);
+  });
+
   test("abrir os exemplos mostra o catálogo por etapa", async ({ page }) => {
     await page.goto("/");
     await page.locator("details.disclosure > summary").click();

@@ -51,6 +51,31 @@ test.describe("Tema escuro: folha creme, foco suave e changelog em cartões", ()
     await expect(primary).toBeVisible();
   });
 
+  test("menu superior, barra de ações e modal no escuro", async ({ page }) => {
+    await setTheme(page, "dark");
+    await page.goto("/criar");
+    // botões do menu têm cor própria, diferente do fundo da página
+    const link = page.locator("header nav a").first();
+    const [linkBg, bodyBg] = await Promise.all([
+      link.evaluate((el) => getComputedStyle(el).backgroundColor),
+      page.evaluate(() => getComputedStyle(document.body).backgroundColor),
+    ]);
+    expect(linkBg).not.toBe(bodyBg);
+    // barra de ações centralizada na folha
+    const bar = page.locator(".action-bar").first();
+    await expect(bar).toBeVisible();
+    const justify = await bar.evaluate((el) => getComputedStyle(el).justifyContent);
+    expect(justify).toBe("center");
+    // modal em creme
+    await page.getByRole("button", { name: /limpar/i }).first().click();
+    const dlg = page.locator("dialog.modal[open]");
+    if (await dlg.count()) {
+      const bg = await dlg.evaluate((el) => getComputedStyle(el).backgroundColor);
+      expect(lum(bg), "modal creme").toBeGreaterThan(0.6);
+      await expectNoA11yViolations(page);
+    }
+  });
+
   test("cartões dos bancos ficam cremes no tema escuro e a mesa continua escura", async ({ page }) => {
     await setTheme(page, "dark");
     await page.goto("/");

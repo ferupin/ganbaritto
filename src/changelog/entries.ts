@@ -23,6 +23,25 @@ export const kindOrder: ChangeKind[] = ["added", "changed", "fixed", "data", "in
 
 export const entries: ChangelogEntry[] = [
   {
+    version: "0.5.7",
+    date: "2026-11-28",
+    summary: "Menu superior redesenhado sem contorno, barra de ações centralizada com sombra só ao flutuar, modais em creme, Dados no topo e link para o GitHub.",
+    changes: {
+      added: [
+        "Rodapé com um convite para ajudar o projeto e o ícone do GitHub, que leva ao repositório.",
+        "Dados e backup agora aparece no menu superior, em âmbar, para chamar atenção ao espaço usado no navegador e ao backup. Continua também no rodapé.",
+      ],
+      changed: [
+        "Menu superior em uma bandeja arredondada, sem contornos duros. O item da página atual vira uma pílula coral; ao passar o mouse, um traço coral cresce sob o item, da esquerda para a direita. O botão de tema ficou discreto, sem borda.",
+        "A barra de ações (copiar pedido, baixar esqueleto, salvar) ficou centralizada, em tom kraft com um filete coral no topo. Ela só tem sombra enquanto flutua na base da tela; ao se encaixar no lugar dela, a sombra some devagar.",
+        "As janelas de confirmação (modais) ficam em creme no tema escuro; só o entorno fica escuro e desfocado.",
+      ],
+      internal: [
+        "Componentes ActionBar e GithubIcon (ícones de marcas vêm do pacote simple-icons, CC0, já que o lucide-react não os traz mais) e testes de navegador para menu, barra, modal e rodapé.",
+      ],
+    },
+  },
+  {
     version: "0.5.6",
     date: "2026-11-27",
     summary: "Todas as folhas em creme no tema escuro, janelinhas e barras flutuantes escuras e botões com hierarquia clara.",

@@ -97,6 +97,7 @@
    e menos brilhante que o papel do tema claro. */
 @media screen {
   :root[data-theme="dark"] .sheet,
+  :root[data-theme="dark"] dialog.modal,
   :root[data-theme="dark"] .sheet-cream,
   :root[data-theme="dark"] .card-cream {
     color-scheme: light;
@@ -261,6 +262,13 @@
   }
   .btn-sm {
     @apply min-h-9 px-3 py-1.5 text-sm;
+  }
+  /* Botão discreto (ex.: alternar tema dentro do menu): sem contorno nem base. */
+  .btn-ghost {
+    @apply border-transparent bg-transparent shadow-none hover:border-transparent hover:bg-transparent;
+  }
+  .btn-ghost:hover {
+    background-color: color-mix(in srgb, var(--ink) 10%, transparent);
   }
   .btn-icon {
     @apply min-w-11 px-2;
@@ -501,6 +509,58 @@
   .option-wrong .option-letter {
     @apply border-bad bg-bad text-paper;
   }
+}
+
+/* Barra de ações (copiar pedido, baixar esqueleto, salvar...): centralizada e
+   em tom "kraft", um degrau mais quente que o papel, com filete coral no topo.
+   Fica harmônica com a folha creme (nada de faixa preta solta) nos dois temas. */
+.action-bar {
+  @apply flex flex-wrap items-center justify-center gap-2.5 rounded-xl border border-line-strong border-t-[3px] border-t-accent bg-paper-2 px-3 py-3 transition-shadow duration-300 ease-out;
+  box-shadow: 0 0 0 0 transparent;
+}
+/* Sombra só enquanto flutua; ao encostar no lugar dela, some suavemente. */
+.action-bar[data-floating="true"] {
+  box-shadow: 0 10px 26px -10px rgb(20 30 45 / 0.35), 0 2px 6px -2px rgb(20 30 45 / 0.18);
+}
+
+/* Menu superior: uma "bandeja" arredondada, tingida com a cor do texto a 8%
+   (funciona nos dois temas), sem contorno. Itens sem borda; o hover desenha um
+   traço de pincel coral sob o item (da esquerda para a direita) e a página atual
+   vira uma pílula coral com sombra suave. "Dados" usa âmbar (atenção: espaço do
+   navegador e backup), com o mesmo traço em âmbar. */
+.nav-tray {
+  @apply flex flex-wrap items-center gap-1 rounded-2xl p-1;
+  background-color: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.nav-link {
+  @apply inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-no-repeat px-2.5 text-sm font-bold text-ink no-underline transition-[background-size,background-color,color,box-shadow] duration-300 ease-out sm:px-3 sm:text-[15px];
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-position: 10px calc(100% - 5px);
+  background-size: 0% 2px;
+}
+.nav-link:hover {
+  background-size: calc(100% - 20px) 2px;
+  background-color: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.nav-link[aria-current="page"] {
+  @apply bg-accent text-accent-ink;
+  background-image: none;
+  box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.nav-link[aria-current="page"]:hover {
+  @apply bg-accent brightness-110;
+}
+.nav-link-attn {
+  @apply bg-warm-soft text-warm;
+  background-image: linear-gradient(var(--warm), var(--warm));
+}
+.nav-link-attn:hover {
+  @apply bg-warm-soft;
+}
+.nav-link-attn[aria-current="page"] {
+  @apply bg-warm text-paper;
+  background-image: none;
+  box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--warm) 70%, transparent);
 }
 
 /* ------------------------------------------------------------ modal */

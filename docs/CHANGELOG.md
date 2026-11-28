@@ -3,6 +3,22 @@
 Também aparece no app, em `/versoes`. A fonte dos dados é `src/changelog/entries.ts`; um teste confere que as duas listas batem.
 Versões seguem o padrão X.Y.Z: função nova aumenta o Y, correção aumenta o Z, quebra de compatibilidade aumenta o X.
 
+## 0.5.7 (2026-11-28)
+
+Menu superior redesenhado sem contorno, barra de ações centralizada com sombra só ao flutuar, modais em creme, Dados no topo e link para o GitHub.
+
+**Novidades**
+- Rodapé com um convite para ajudar o projeto e o ícone do GitHub, que leva ao repositório.
+- Dados e backup agora aparece no menu superior, em âmbar, para chamar atenção ao espaço usado no navegador e ao backup. Continua também no rodapé.
+
+**Mudanças**
+- Menu superior em uma bandeja arredondada, sem contornos duros. O item da página atual vira uma pílula coral; ao passar o mouse, um traço coral cresce sob o item, da esquerda para a direita. O botão de tema ficou discreto, sem borda.
+- A barra de ações (copiar pedido, baixar esqueleto, salvar) ficou centralizada, em tom kraft com um filete coral no topo. Ela só tem sombra enquanto flutua na base da tela; ao se encaixar no lugar dela, a sombra some devagar.
+- As janelas de confirmação (modais) ficam em creme no tema escuro; só o entorno fica escuro e desfocado.
+
+**Por dentro**
+- Componentes `ActionBar` e `GithubIcon` (ícones de marcas vêm do pacote `simple-icons`, CC0, já que o lucide-react não os traz mais) e testes de navegador para menu, barra, modal e rodapé.
+
 ## 0.5.6 (2026-11-27)
 
 Todas as folhas em creme no tema escuro, janelinhas e barras flutuantes escuras e botões com hierarquia clara.

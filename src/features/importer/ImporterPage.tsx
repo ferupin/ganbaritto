@@ -200,7 +200,7 @@ export function ImporterPage() {
             </ul>
           )}
           <ExamPreview exam={parsed.exam} />
-          <div className="mt-3 flex flex-wrap items-center gap-2.5">
+          <div className="action-bar mt-3">
             <button type="button" className="btn btn-primary" onClick={save}>
               <Save size={18} aria-hidden="true" />
               {t("importer.save")}

@@ -14,6 +14,7 @@ export const pt = {
     library: "Biblioteca",
     import: "Importar",
     create: "Criar com IA",
+    data: "Dados",
   },
   common: {
     loading: "Carregando…",
@@ -36,6 +37,8 @@ export const pt = {
     version: "v{version}",
     versions: "Versões e mudanças",
     data: "Dados e backup",
+    help: "Quer ajudar o projeto?",
+    github: "Veja no GitHub",
   },
   data: {
     title: "Dados e backup",

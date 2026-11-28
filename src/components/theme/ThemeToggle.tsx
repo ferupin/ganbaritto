@@ -27,7 +27,7 @@ export function ThemeToggle() {
       aria-checked={dark}
       aria-label={t("theme.label")}
       title={dark ? t("theme.toLight") : t("theme.toDark")}
-      className="btn btn-sm btn-icon"
+      className="btn btn-sm btn-icon btn-ghost"
       onClick={() => setTheme(dark ? "light" : "dark")}
     >
       {dark ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}

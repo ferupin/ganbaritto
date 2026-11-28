@@ -28,6 +28,15 @@ Tom de voz: encorajador, claro e direto. "Cada tentativa conta." Sem cobrar perf
 ## Folha creme no tema escuro
 `.sheet-cream` (aplicada à folha da prova) redefine os tokens para a paleta de papel, só no tema escuro (`:root[data-theme="dark"] .sheet-cream` em `globals.css`). Tudo que está dentro herda: questões, alternativas, selos, resultado. Para um elemento dentro da folha voltar ao escuro, use a classe `on-dark` (a barra de revisão usa). O papel noturno é um pouco menos brilhante que o do tema claro (`#F3EAD6` contra `#FAF7F1`). O teste `contrast.test.ts` confere a folha creme à parte. `.card-cream` aplica a mesma paleta a um cartão isolado (os cartões de banco da Biblioteca). Desde a 0.5.6 todo `.sheet` fica creme no escuro (só em `@media screen`, para não afetar a impressão). Regra de ouro: **papel = creme; o que flutua sobre o papel (popovers, barras fixas, toasts, barra de revisão) = escuro via `on-dark`**.
 
+### Barra de ações e modais
+`.action-bar`: centralizada, fundo `paper-2` (kraft), filete `accent` no topo, sombra de folha; usada no Criar (fixa em telas largas) e no Importar. `dialog.modal` também entra no creme no escuro. O menu superior usa botões com fundo `paper` e borda `line-strong`; a página atual em `accent`.
+
+### Menu superior e hover
+`.nav-tray`: bandeja arredondada tingida com `ink` a 8% (vale nos dois temas), sem contorno. `.nav-link`: sem borda; no hover cresce um traço coral de 2px sob o item (300ms) e o fundo ganha um tom leve de `ink`. Página atual: pílula coral com sombra suave. `.nav-link-attn` (Dados): âmbar (`warm`). `.btn-ghost`: botão sem borda (alternar tema). O componente `ActionBar` marca `data-floating` e a sombra só existe enquanto flutua.
+
+### Ícones
+`lucide-react` para a interface. Marcas (GitHub) vêm de `simple-icons` (CC0) via `GithubIcon`, porque o lucide não inclui mais logotipos de marcas.
+
 ### Botões
 - `.btn-primary`: a ação principal da área (uma por área). Coral cheio, base mais escura que afunda ao clicar.
 - `.btn`: secundária. Contorno de 2px (`btn-line`), hover com fundo `accent-soft`.

@@ -9,6 +9,7 @@ Destaques:
 
 - **Atkinson Hyperlegible** (`@fontsource/atkinson-hyperlegible`): SIL Open Font License 1.1, do Braille Institute. A fonte é incluída no site.
 - **Plus Jakarta Sans** (`@fontsource/plus-jakarta-sans`): SIL Open Font License 1.1. Incluída no site e usada, convertida em curvas, no logotipo.
+- **Simple Icons** (`simple-icons`): CC0 1.0. Usado só para o ícone do GitHub no rodapé. A marca GitHub pertence à GitHub, Inc.; o ícone aponta apenas para o repositório do projeto.
 - **Noto Sans JP** (Google, SIL Open Font License 1.1): usada só para desenhar 頑張って em curvas no logotipo (`scripts/gerar-logo.py`). Não é instalada nem enviada no site.
 - **KaTeX**: MIT. Fontes e CSS são incluídos no site para as fórmulas.
 - **lightningcss** (usado pelo Tailwind no build): MPL-2.0. Não vai para o navegador do usuário.
@@ -51,6 +52,7 @@ Ferramentas só de desenvolvimento (Playwright, axe-core, Vitest, TypeScript) n�
 | react | 19.3.1 | MIT |
 | react-dom | 19.3.1 | MIT |
 | scheduler | 0.28.0 | MIT |
+| simple-icons | 16.38.1 | CC0-1.0 |
 | source-map-js | 1.2.4 | BSD-3-Clause |
 | styled-jsx | 5.1.6 | MIT |
 | tailwindcss | 4.3.5 | MIT |
