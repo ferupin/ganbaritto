@@ -3,6 +3,14 @@
 Também aparece no app, em `/versoes`. A fonte dos dados é `src/changelog/entries.ts`; um teste confere que as duas listas batem.
 Versões seguem o padrão X.Y.Z: função nova aumenta o Y, correção aumenta o Z, quebra de compatibilidade aumenta o X.
 
+## 0.5.8 (2026-11-28)
+
+Testes de navegador avisam quando o build está velho; plano de fases do projeto.
+
+**Por dentro**
+- Os testes de ponta a ponta agora conferem se a pasta `out/` é mais nova que o código e, se não for, param com uma mensagem clara pedindo `npm run build`.
+- Novo documento `docs/PLANO-DE-FASES.md` com a ordem de execução das próximas versões.
+
 ## 0.5.7 (2026-11-28)
 
 Menu superior redesenhado sem contorno, barra de ações centralizada com sombra só ao flutuar, modais em creme, Dados no topo e link para o GitHub.

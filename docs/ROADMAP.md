@@ -2,6 +2,8 @@
 
 Atualizado a cada versão. Cada item tem **custo** (esforço e risco de manter), **necessidade** (o que acontece sem ele) e **importância** (peso para o conceito do projeto: simulados escolares, sem servidor, bancos gerados por qualquer IA, dados só no navegador). Escala: baixo / médio / alto.
 
+A **ordem de execução** está em [PLANO-DE-FASES.md](PLANO-DE-FASES.md).
+
 O detalhamento técnico de cada item (arquivos, formato, testes, riscos, dependências) está em [plano-de-implementacao.md](plano-de-implementacao.md).
 
 ## Como priorizamos

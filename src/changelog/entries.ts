@@ -23,6 +23,17 @@ export const kindOrder: ChangeKind[] = ["added", "changed", "fixed", "data", "in
 
 export const entries: ChangelogEntry[] = [
   {
+    version: "0.5.8",
+    date: "2026-11-28",
+    summary: "Testes de navegador avisam quando o build está velho; plano de fases do projeto.",
+    changes: {
+      internal: [
+        "Os testes de ponta a ponta agora conferem se a pasta out/ é mais nova que o código e, se não for, param com uma mensagem clara pedindo npm run build.",
+        "Novo documento docs/PLANO-DE-FASES.md com a ordem de execução das próximas versões.",
+      ],
+    },
+  },
+  {
     version: "0.5.7",
     date: "2026-11-28",
     summary: "Menu superior redesenhado sem contorno, barra de ações centralizada com sombra só ao flutuar, modais em creme, Dados no topo e link para o GitHub.",

@@ -79,7 +79,7 @@ npm run e2e  ──►  sobe um servidor (serve) na porta 3111
 
 Dois pontos importantes:
 
-1. **O E2E testa o build, não o `npm run dev`.** Por isso você precisa rodar `npm run build` antes. Se mudou o código e esqueceu o build, o teste olha a versão velha do site. (Armadilha clássica: "mudei e o teste não viu".)
+1. **O E2E testa o build, não o `npm run dev`.** Por isso você precisa rodar `npm run build` antes. Se mudou o código e esqueceu o build, o teste olha a versão velha do site. (Armadilha clássica: "mudei e o teste não viu".) Desde a 0.5.8, o `npm run e2e` confere isso e para com um aviso claro se o `out/` estiver mais velho que o código. Se ainda assim falhar do nada, confira se há um servidor antigo na porta 3111 (PowerShell: `Get-NetTCPConnection -LocalPort 3111`) e encerre-o.
 2. **Cada teste começa limpo.** O Playwright abre um navegador novo por teste, sem `localStorage` de testes anteriores. Quem precisa de dados (um banco salvo, por exemplo) cria no próprio teste.
 
 ### Anatomia de um teste real (do `e2e/dados.spec.ts`, comentado)

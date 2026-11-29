@@ -1,0 +1,76 @@
+# Plano de fases (documento de trabalho)
+
+Este é o documento que usamos para **lembrar e agir**: cada fase tem entrega, critério de pronto, testes e o que precisa da sua decisão. O `ROADMAP.md` continua sendo a visão geral (custo, necessidade, importância); aqui está a **ordem de execução**.
+
+## Como trabalhamos
+- Uma fase = uma versão. Mudança nova entra **na próxima versão ainda não publicada** (a última publicada é a que você marcou com "comitado e aprovado").
+- Antes de entregar: `npx tsc --noEmit`, `npm run typecheck:e2e`, `npx vitest run`, `npm run build`, `npm run e2e`.
+- Mudança estrutural (formato do JSON, armazenamento, nova dependência) pede sua aprovação antes.
+- Nada entra se exigir servidor, conta ou envio de dados do aluno.
+- Marque `[x]` quando uma etapa for entregue e registre o ponto de retomada no fim do arquivo.
+
+## Estado
+- Publicada no repositório: **0.5.7**
+- Em andamento: **0.5.8**
+
+---
+
+## Fase A, 0.5.8: Polimento e confiança
+**Objetivo:** pequenas melhorias que tiram atrito e aumentam a confiança nos testes.
+
+- [x] Guarda de build nos testes E2E: se `out/` está mais velho que o código, o teste para com uma mensagem clara (aconteceu no seu 1º `npm run e2e` da 0.5.7: 7 falhas por build velho).
+- [ ] "Dados e backup" no menu só ganha o destaque âmbar quando há motivo (backup atrasado/nunca feito ou espaço acima de 80%); sem motivo, fica no estilo normal do menu.
+- [ ] Estabilizar o teste do botão de topo (falha de vez em quando com a suíte inteira rodando).
+- [ ] Remover do e2e a checagem condicional do modal (garantir que o modal abre mesmo).
+
+**Pronto quando:** `npm run e2e` verde no seu Windows depois de `npm run build`.
+**Decisão sua:** nenhuma.
+
+## Fase B, 0.6.0: Ciclo de aprender
+**Objetivo:** fechar o ciclo "errei, revisei, tentei de novo".
+
+- [ ] **Refazer só as que errei:** botão no resultado que abre uma nova tentativa só com as questões de `reviewTargets` (as discursivas pendentes não entram). Uma tentativa marcada como "revisão" no histórico; não substitui a original.
+- [ ] **Modo estudo (opcional, escolhido ao começar):** resposta e explicação aparecem logo após responder cada questão. Não gera nota final comparável; fica marcado no histórico.
+- [ ] Textos novos só em `pt.ts`; testes unitários da seleção de questões e E2E do fluxo completo.
+
+**Riscos:** o histórico guarda só 30 tentativas; conferir que a de revisão não expulsa tentativas importantes (decidir se conta no limite).
+**Decisão sua:** a tentativa de revisão entra no histórico das 30? (sugestão: sim, marcada).
+
+## Fase C, 0.6.1: Onde estudar agora
+- [ ] Campo opcional `topic` por questão (compatível: bancos sem ele continuam válidos; `docs/file-format.md` e o pedido à IA atualizados).
+- [ ] Relatório por assunto: acertos por `topic` nas últimas tentativas, com "comece por aqui".
+- [ ] Cronômetro opcional e alternativas embaralhadas por tentativa (ids não mudam).
+
+**Decisão sua:** o `topic` é incentivado no pedido à IA (mais trabalho para a IA, melhor relatório)? (sugestão: sim, opcional).
+
+## Fase D, 0.7.0: Corrigir o que a IA errou, sem sair do app
+- [ ] Editar o gabarito e o texto de uma questão no próprio app, com aviso "alterado por você" e opção de desfazer.
+- [ ] Revisão do pedido à IA com base nos erros mais comuns do importador (as mensagens de erro mostram o que a IA mais erra).
+
+**Riscos:** custo alto; edição precisa manter o id estável do banco e o histórico coerente.
+**Decisão sua:** a edição altera o banco salvo ou cria uma cópia? (sugestão: cria nova versão do mesmo id, guarda a anterior para desfazer.)
+
+## Fase E, 0.8.0: Conteúdo além do texto
+- [ ] Imagens nas questões, guardadas no navegador, com **texto alternativo obrigatório**; limite de tamanho; entram no backup.
+- [ ] Verificar o impacto no espaço do navegador (aviso em `/dados`).
+- [ ] SVG simples só com lista de elementos permitidos (sanitização) — somente se a imagem não bastar.
+
+**Decisão sua (estrutural, exige ADR):** onde guardar imagens (IndexedDB em vez de localStorage) e como entram no backup.
+
+## Fase F, 0.9.0: Distribuição
+- [ ] PWA instalável e uso offline.
+- [ ] Compartilhar um banco por link ou QR (JSON comprimido no endereço, sem servidor, com limite).
+- [ ] Segundo idioma só se houver demanda real (ADR 0005).
+
+## Trilha paralela (não depende de fase)
+Itens que dependem de você ou de verificação real:
+- [ ] Validar o nome **Ganbaritto** (INPI, WIPO, domínios). Bloqueia divulgação.
+- [ ] CI no GitHub verde no primeiro push; proteção de branch; "private vulnerability reporting".
+- [ ] Teste com leitor de tela (NVDA/VoiceOver), roteiro em `docs/a11y-checklist.md`.
+- [ ] Impressão em papel real (os testes só validam o PDF).
+- [ ] Teste com uma família real: o que travou?
+
+---
+
+## Ponto de retomada
+Última versão publicada: 0.5.7. Próximo passo: concluir a Fase A (0.5.8) e, com sua confirmação, começar a Fase B.
