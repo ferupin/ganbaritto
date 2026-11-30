@@ -13,7 +13,9 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
     const text = await page.locator("article").innerText();
     expect(text.replace(/R\$/g, "")).not.toContain("$");
     expect(text).toContain("R$ 80,00");
-    expect(await page.evaluate(() => document.fonts.check("16px KaTeX_Main"))).toBe(true);
+    // as fontes do KaTeX carregam sob demanda: espera terminarem antes de conferir
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(() => page.evaluate(() => document.fonts.check("16px KaTeX_Main"))).toBe(true);
     await expectNoA11yViolations(page);
   });
 
@@ -64,8 +66,13 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
     await page.goto(url);
     const top = page.locator(".scroll-top");
     await expect(top).toHaveAttribute("data-show", "false");
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await expect(top).toHaveAttribute("data-show", "true");
+    // repete a rolagem até o botão aparecer: em máquina lenta (CI) a página pode ainda estar montando
+    await expect
+      .poll(async () => {
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        return top.getAttribute("data-show");
+      })
+      .toBe("true");
     await top.click();
     await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
     await expect(top).toHaveAttribute("data-show", "false");
@@ -77,11 +84,24 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
     await page.goto(url);
     await answerAndFinish(page, qs, [0, 3]);
     await page.locator(".review-nav").getByRole("button", { name: /Revisar/ }).click();
+    await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(700);
     const n = (await page.locator(".review-nav").boundingBox())!;
     const t = (await page.locator(".scroll-top").boundingBox())!;
     expect(n.x + n.width).toBeLessThanOrEqual(t.x + 1);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    // se falhar, a mensagem diz quais elementos passam da borda (ajuda a achar o culpado no CI)
+    const overflow = await page.evaluate(() => {
+      const W = innerWidth;
+      const bad: string[] = [];
+      document.querySelectorAll("body *").forEach((el) => {
+        if (el.closest(".katex-mathml") || el.closest("svg")) return;
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.right > W + 0.5 && getComputedStyle(el).position !== "fixed")
+          bad.push(`${el.tagName.toLowerCase()}.${String((el as HTMLElement).className).slice(0, 40)} right=${r.right.toFixed(1)}`);
+      });
+      return { scrollWidth: document.documentElement.scrollWidth, innerWidth: W, bad: bad.slice(0, 6) };
+    });
+    expect(overflow.scrollWidth, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.innerWidth);
     await ctx.close();
   });
 });
