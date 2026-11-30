@@ -3,6 +3,18 @@
 Também aparece no app, em `/versoes`. A fonte dos dados é `src/changelog/entries.ts`; um teste confere que as duas listas batem.
 Versões seguem o padrão X.Y.Z: função nova aumenta o Y, correção aumenta o Z, quebra de compatibilidade aumenta o X.
 
+## 0.5.9 (2026-11-29)
+
+O item Dados do menu só acende quando há motivo: backup pendente ou espaço quase cheio.
+
+**Mudanças**
+- Dados e backup, no menu superior, fica em âmbar apenas quando há algo a fazer: você tem bancos ou resultados e ainda não fez backup (ou o último tem mais de 30 dias), ou o espaço do navegador passou de 80%. Sem motivo, ele fica igual aos outros itens. Leitores de tela ouvem o motivo ("faça um backup" ou "espaço quase cheio").
+
+**Por dentro**
+- Teste do botão de topo estabilizado (usa movimento reduzido, sem depender da velocidade da máquina) e teste do modal sem condicional.
+- O Dependabot passa a ignorar versões maiores de `typescript` e `@types/node` e agrupa as atualizações das actions em um PR só.
+- Nova função `dataAttention` com testes unitários.
+
 ## 0.5.8 (2026-11-28)
 
 Testes de navegador avisam quando o build está velho; plano de fases do projeto.

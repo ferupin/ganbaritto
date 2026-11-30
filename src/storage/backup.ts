@@ -316,3 +316,25 @@ export function shouldRemind(meta: Meta, hasData: boolean, now = new Date()): bo
   return t - Date.parse(meta.lastBackupAt) > REMIND_EVERY_DAYS * DAY;
 }
 export const snoozedUntil = (now = new Date()) => new Date(now.getTime() + SNOOZE_DAYS * DAY).toISOString();
+
+/** Há algo que valha um backup? (banco próprio ou resultado guardado). Leitura barata, sem validar tudo. */
+export function hasUserData(): boolean {
+  const lib = readJson(KEY.library);
+  if (Array.isArray(lib) && lib.length > 0) return true;
+  return listKeys().some((k) => k.startsWith(KEY.attemptPrefix) || k.startsWith(KEY.historyPrefix));
+}
+
+export const SPACE_WARN_RATIO = 0.8;
+export type DataAttention = "space" | "backup" | null;
+
+/**
+ * Por que o item "Dados" do menu merece destaque? Espaço quase cheio (mais grave) ou
+ * backup nunca feito/atrasado. Sem motivo, devolve null e o menu fica normal.
+ * Ignora o "Depois" do aviso da Biblioteca: o destaque do menu é discreto e some
+ * sozinho assim que o backup é feito.
+ */
+export function dataAttention(meta: Meta, hasData: boolean, used: number, now = new Date()): DataAttention {
+  if (used / QUOTA_CHARS > SPACE_WARN_RATIO) return "space";
+  if (shouldRemind({ lastBackupAt: meta.lastBackupAt }, hasData, now)) return "backup";
+  return null;
+}

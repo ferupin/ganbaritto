@@ -58,15 +58,17 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
   });
 
   test("botão de topo aparece ao rolar e leva ao cabeçalho", async ({ page }) => {
+    // Movimento reduzido: o botão rola direto (sem animação), então o teste não depende
+    // da velocidade da máquina nem de quantos testes rodam juntos.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(url);
     const top = page.locator(".scroll-top");
     await expect(top).toHaveAttribute("data-show", "false");
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect(top).toHaveAttribute("data-show", "true");
     await top.click();
-    // a rolagem suave demora mais quando vários testes rodam juntos
-    await expect.poll(() => page.evaluate(() => scrollY), { timeout: 15_000 }).toBeLessThan(5);
-    await expect(top).toHaveAttribute("data-show", "false", { timeout: 10_000 });
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
+    await expect(top).toHaveAttribute("data-show", "false");
   });
 
   test("em 360 px, revisão e topo não se sobrepõem", async ({ browser }) => {
