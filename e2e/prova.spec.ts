@@ -89,20 +89,23 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
     const n = (await page.locator(".review-nav").boundingBox())!;
     const t = (await page.locator(".scroll-top").boundingBox())!;
     expect(n.x + n.width).toBeLessThanOrEqual(t.x + 1);
-    // se falhar, a mensagem diz o que passa da borda (inclui elementos "invisíveis" como sr-only e KaTeX)
+    // se falhar, a mensagem lista, do mais largo para o mais estreito, o que chega perto da borda
+    // (ignora o miolo escondido do KaTeX e os desenhos SVG, que já são cortados)
     const overflow = await page.evaluate(() => {
       const W = innerWidth;
-      const bad: string[] = [];
+      const near: { s: string; r: number }[] = [];
       document.querySelectorAll("body *").forEach((el) => {
+        if (el.closest(".katex-mathml, svg, .review-nav, .scroll-top")) return;
         const r = el.getBoundingClientRect();
         if (r.width === 0 && r.height === 0) return;
-        if (r.right > W + 0.01 && !el.closest(".review-nav, .scroll-top, [class*='fixed']")) {
-          const cls = String((el.getAttribute("class") ?? "")).slice(0, 40);
-          bad.push(`${el.tagName.toLowerCase()}.${cls} L=${r.left.toFixed(2)} R=${r.right.toFixed(2)} pos=${getComputedStyle(el).position}`);
+        if (r.right >= W - 0.6) {
+          const cls = (el.getAttribute("class") ?? "").slice(0, 45);
+          near.push({ s: `${el.tagName.toLowerCase()}.${cls} L=${r.left.toFixed(2)} R=${r.right.toFixed(2)} pos=${getComputedStyle(el).position}`, r: r.right });
         }
       });
+      near.sort((a, b) => b.r - a.r);
       const de = document.documentElement;
-      return { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth, innerWidth: W, bad: bad.slice(0, 8) };
+      return { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth, innerWidth: W, near: near.slice(0, 12).map((n) => n.s) };
     });
     expect(overflow.scrollWidth, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.innerWidth);
     await ctx.close();
