@@ -12,6 +12,8 @@ import {
   parseBackup,
   readSnapshot,
   shouldRemind,
+  dataAttention,
+  QUOTA_CHARS,
   snoozedUntil,
   type Snapshot,
 } from "./backup";
@@ -183,5 +185,27 @@ describe("lembrete de backup", () => {
     const until = snoozedUntil(now);
     expect(shouldRemind({ remindAfter: until }, true, now)).toBe(false);
     expect(shouldRemind({ remindAfter: until }, true, new Date(now.getTime() + 8 * 86400000))).toBe(true);
+  });
+});
+
+describe("dataAttention (destaque de Dados no menu)", () => {
+  const now = new Date("2026-11-20T12:00:00.000Z");
+  it("sem dados e com espaço de sobra: sem destaque", () => {
+    expect(dataAttention({}, false, 100, now)).toBeNull();
+  });
+  it("há dados e nunca houve backup: backup", () => {
+    expect(dataAttention({}, true, 100, now)).toBe("backup");
+  });
+  it("backup recente: sem destaque", () => {
+    expect(dataAttention({ lastBackupAt: "2026-11-10T00:00:00.000Z" }, true, 100, now)).toBeNull();
+  });
+  it("backup antigo: backup", () => {
+    expect(dataAttention({ lastBackupAt: "2026-10-01T00:00:00.000Z" }, true, 100, now)).toBe("backup");
+  });
+  it("espaço acima de 80% vence o backup", () => {
+    expect(dataAttention({ lastBackupAt: "2026-11-10T00:00:00.000Z" }, true, QUOTA_CHARS * 0.81, now)).toBe("space");
+  });
+  it("o 'Depois' da Biblioteca não apaga o destaque do menu", () => {
+    expect(dataAttention({ remindAfter: "2026-12-30T00:00:00.000Z" }, true, 100, now)).toBe("backup");
   });
 });

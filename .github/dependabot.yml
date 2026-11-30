@@ -8,7 +8,17 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Os tipos acompanham o Node usado de verdade (.nvmrc = 22).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # Salto de versão maior do compilador: só com decisão e teste (ver docs/PLANO-DE-FASES.md).
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

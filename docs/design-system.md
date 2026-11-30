@@ -32,7 +32,7 @@ Tom de voz: encorajador, claro e direto. "Cada tentativa conta." Sem cobrar perf
 `.action-bar`: centralizada, fundo `paper-2` (kraft), filete `accent` no topo, sombra de folha; usada no Criar (fixa em telas largas) e no Importar. `dialog.modal` também entra no creme no escuro. O menu superior usa botões com fundo `paper` e borda `line-strong`; a página atual em `accent`.
 
 ### Menu superior e hover
-`.nav-tray`: bandeja arredondada tingida com `ink` a 8% (vale nos dois temas), sem contorno. `.nav-link`: sem borda; no hover cresce um traço coral de 2px sob o item (300ms) e o fundo ganha um tom leve de `ink`. Página atual: pílula coral com sombra suave. `.nav-link-attn` (Dados): âmbar (`warm`). `.btn-ghost`: botão sem borda (alternar tema). O componente `ActionBar` marca `data-floating` e a sombra só existe enquanto flutua.
+`.nav-tray`: bandeja arredondada tingida com `ink` a 8% (vale nos dois temas), sem contorno. `.nav-link`: sem borda; no hover cresce um traço coral de 2px sob o item (300ms) e o fundo ganha um tom leve de `ink`. Página atual: pílula coral com sombra suave. `.nav-link-attn` (Dados): âmbar (`warm`), só quando há motivo (backup pendente ou espaço > 80%). `.btn-ghost`: botão sem borda (alternar tema). O componente `ActionBar` marca `data-floating` e a sombra só existe enquanto flutua.
 
 ### Ícones
 `lucide-react` para a interface. Marcas (GitHub) vêm de `simple-icons` (CC0) via `GithubIcon`, porque o lucide não inclui mais logotipos de marcas.

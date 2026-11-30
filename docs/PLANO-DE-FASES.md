@@ -10,18 +10,19 @@ Este é o documento que usamos para **lembrar e agir**: cada fase tem entrega, c
 - Marque `[x]` quando uma etapa for entregue e registre o ponto de retomada no fim do arquivo.
 
 ## Estado
-- Publicada no repositório: **0.5.7**
-- Em andamento: **0.5.8**
+- Publicada no repositório: **0.5.8**
+- Em andamento: **0.5.9** (fecha a Fase A)
 
 ---
 
-## Fase A, 0.5.8: Polimento e confiança
+## Fase A, 0.5.8 e 0.5.9: Polimento e confiança
 **Objetivo:** pequenas melhorias que tiram atrito e aumentam a confiança nos testes.
 
 - [x] Guarda de build nos testes E2E: se `out/` está mais velho que o código, o teste para com uma mensagem clara (aconteceu no seu 1º `npm run e2e` da 0.5.7: 7 falhas por build velho).
-- [ ] "Dados e backup" no menu só ganha o destaque âmbar quando há motivo (backup atrasado/nunca feito ou espaço acima de 80%); sem motivo, fica no estilo normal do menu.
-- [ ] Estabilizar o teste do botão de topo (falha de vez em quando com a suíte inteira rodando).
-- [ ] Remover do e2e a checagem condicional do modal (garantir que o modal abre mesmo).
+- [x] "Dados e backup" no menu só ganha o destaque âmbar quando há motivo (backup atrasado/nunca feito ou espaço acima de 80%); sem motivo, fica no estilo normal do menu.
+- [x] Estabilizar o teste do botão de topo (agora com movimento reduzido).
+- [x] Remover do e2e a checagem condicional do modal.
+- [x] Dependabot ignora versões maiores de `typescript` e `@types/node` e agrupa as actions.
 
 **Pronto quando:** `npm run e2e` verde no seu Windows depois de `npm run build`.
 **Decisão sua:** nenhuma.
@@ -73,4 +74,4 @@ Itens que dependem de você ou de verificação real:
 ---
 
 ## Ponto de retomada
-Última versão publicada: 0.5.7. Próximo passo: concluir a Fase A (0.5.8) e, com sua confirmação, começar a Fase B.
+Última versão publicada: 0.5.8. A 0.5.9 fecha a Fase A. Próximo passo: Fase B (0.6.0), depois das duas decisões listadas nela.

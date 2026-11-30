@@ -15,6 +15,8 @@ export const pt = {
     import: "Importar",
     create: "Criar com IA",
     data: "Dados",
+    dataBackup: "faça um backup",
+    dataSpace: "espaço quase cheio",
   },
   common: {
     loading: "Carregando…",

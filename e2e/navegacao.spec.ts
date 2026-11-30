@@ -11,18 +11,28 @@ test.describe("navegação e visual", () => {
     await expect(page.locator("footer").getByRole("link", { name: "Dados e backup" })).toBeVisible();
   });
 
-  test("menu: bandeja sem contorno, 'Dados' em âmbar e traço no hover", async ({ page }) => {
+  test("menu: bandeja sem contorno e traço no hover; 'Dados' só destaca com motivo", async ({ page }) => {
     await page.goto("/");
-    const dados = page.locator("header nav").getByRole("link", { name: "Dados" });
+    const dados = page.locator("header nav").getByRole("link", { name: /Dados/ });
     const imp = page.locator("header nav").getByRole("link", { name: "Importar" });
     await expect(dados).toBeVisible();
     const css = (l: typeof dados, prop: string) => l.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
     expect(await css(imp, "border-top-width")).toBe("0px");
-    expect(await css(dados, "background-color")).not.toBe(await css(imp, "background-color"));
+    // sem nada a perder: "Dados" fica igual aos outros itens
+    expect(await css(dados, "background-color")).toBe(await css(imp, "background-color"));
     expect(await css(imp, "background-size")).toMatch(/^0(px|%) /);
     await imp.hover();
     await page.waitForTimeout(450);
     expect(await css(imp, "background-size")).not.toMatch(/^0(px|%) /);
+
+    // com um banco próprio e sem backup: "Dados" acende em âmbar e avisa por texto
+    await page.evaluate(() => {
+      const exam = { id: "x", title: "X", parts: [] };
+      localStorage.setItem("examgen.v1.library", JSON.stringify([exam]));
+    });
+    await page.reload();
+    await expect(dados).toContainText("faça um backup");
+    expect(await css(dados, "background-color")).not.toBe(await css(imp, "background-color"));
   });
 
   test("rodapé tem o link do GitHub para o repositório", async ({ page }) => {
