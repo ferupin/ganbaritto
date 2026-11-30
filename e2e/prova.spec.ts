@@ -89,17 +89,20 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
     const n = (await page.locator(".review-nav").boundingBox())!;
     const t = (await page.locator(".scroll-top").boundingBox())!;
     expect(n.x + n.width).toBeLessThanOrEqual(t.x + 1);
-    // se falhar, a mensagem diz quais elementos passam da borda (ajuda a achar o culpado no CI)
+    // se falhar, a mensagem diz o que passa da borda (inclui elementos "invisíveis" como sr-only e KaTeX)
     const overflow = await page.evaluate(() => {
       const W = innerWidth;
       const bad: string[] = [];
       document.querySelectorAll("body *").forEach((el) => {
-        if (el.closest(".katex-mathml") || el.closest("svg")) return;
         const r = el.getBoundingClientRect();
-        if (r.width > 0 && r.right > W + 0.5 && getComputedStyle(el).position !== "fixed")
-          bad.push(`${el.tagName.toLowerCase()}.${String((el as HTMLElement).className).slice(0, 40)} right=${r.right.toFixed(1)}`);
+        if (r.width === 0 && r.height === 0) return;
+        if (r.right > W + 0.01 && !el.closest(".review-nav, .scroll-top, [class*='fixed']")) {
+          const cls = String((el.getAttribute("class") ?? "")).slice(0, 40);
+          bad.push(`${el.tagName.toLowerCase()}.${cls} L=${r.left.toFixed(2)} R=${r.right.toFixed(2)} pos=${getComputedStyle(el).position}`);
+        }
       });
-      return { scrollWidth: document.documentElement.scrollWidth, innerWidth: W, bad: bad.slice(0, 6) };
+      const de = document.documentElement;
+      return { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth, innerWidth: W, bad: bad.slice(0, 8) };
     });
     expect(overflow.scrollWidth, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.innerWidth);
     await ctx.close();
