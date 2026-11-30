@@ -10,8 +10,8 @@ Este é o documento que usamos para **lembrar e agir**: cada fase tem entrega, c
 - Marque `[x]` quando uma etapa for entregue e registre o ponto de retomada no fim do arquivo.
 
 ## Estado
-- Publicada no repositório: **0.5.8**
-- Em andamento: **0.5.9** (fecha a Fase A)
+- Publicada no repositório: **0.5.9**
+- Em andamento: **0.6.0** (Fase B)
 
 ---
 
@@ -30,12 +30,13 @@ Este é o documento que usamos para **lembrar e agir**: cada fase tem entrega, c
 ## Fase B, 0.6.0: Ciclo de aprender
 **Objetivo:** fechar o ciclo "errei, revisei, tentei de novo".
 
-- [ ] **Refazer só as que errei:** botão no resultado que abre uma nova tentativa só com as questões de `reviewTargets` (as discursivas pendentes não entram). Uma tentativa marcada como "revisão" no histórico; não substitui a original.
-- [ ] **Modo estudo (opcional, escolhido ao começar):** resposta e explicação aparecem logo após responder cada questão. Não gera nota final comparável; fica marcado no histórico.
-- [ ] Textos novos só em `pt.ts`; testes unitários da seleção de questões e E2E do fluxo completo.
+- [x] **Refazer só as que errei:** botão no resultado abre uma tentativa só com as questões de `reviewTargets` (discursivas pendentes não entram). Numeração original. Substitui a tentativa corrigida na tela, mas o resultado dela fica no histórico.
+- [x] **Modo estudo (opcional, escolhido ao começar):** objetivas mostram resposta e explicação ao marcar e travam; discursivas têm "comparar com a resposta esperada". O modo trava depois da primeira resposta.
+- [x] Histórico marca "revisão" e "estudo". A biblioteca mostra a última prova inteira (ignora revisões).
+- [x] Decisões tomadas (sugestões aceitas por padrão): a revisão entra no histórico das 30, marcada; o modo estudo é opcional.
+- [x] Testes: unitários (`subsetExam`, compatibilidade de dados antigos) e de navegador (`e2e/revisao.spec.ts`).
 
-**Riscos:** o histórico guarda só 30 tentativas; conferir que a de revisão não expulsa tentativas importantes (decidir se conta no limite).
-**Decisão sua:** a tentativa de revisão entra no histórico das 30? (sugestão: sim, marcada).
+**Ainda não verificado:** uso com criança/aluno real (o texto das etiquetas e dos botões pode precisar de ajuste); impressão da tentativa de revisão (imprime só as questões revisadas).
 
 ## Fase C, 0.6.1: Onde estudar agora
 - [ ] Campo opcional `topic` por questão (compatível: bancos sem ele continuam válidos; `docs/file-format.md` e o pedido à IA atualizados).
@@ -65,13 +66,21 @@ Este é o documento que usamos para **lembrar e agir**: cada fase tem entrega, c
 
 ## Trilha paralela (não depende de fase)
 Itens que dependem de você ou de verificação real:
-- [ ] Validar o nome **Ganbaritto** (INPI, WIPO, domínios). Bloqueia divulgação.
+- [ ] Validar o nome **Ganbaritto** (INPI, WIPO, domínios). Bloqueia divulgação. Resultado parcial do INPI abaixo; faltam WIPO, domínios e a consulta a um agente de propriedade industrial.
 - [ ] CI no GitHub verde no primeiro push; proteção de branch; "private vulnerability reporting".
 - [ ] Teste com leitor de tela (NVDA/VoiceOver), roteiro em `docs/a11y-checklist.md`.
 - [ ] Impressão em papel real (os testes só validam o PDF).
 - [ ] Teste com uma família real: o que travou?
 
+### Verificação de marca no INPI (29/11/2026, busca aproximada `ganbaritto~`, 100 de 103 resultados lidos)
+- Nenhum registro ou pedido com **Ganbaritto** exato, nem com o radical *ganbat*. Nada em **software** (classe 9) nem em software educacional (42).
+- O resultado é dominado pela palavra **GABARITO** (cerca de 22 registros "GABARITO" e dezenas de combinações). Na educação (classes 16, 35 e 41) a titular **INOVA SISTEMA DE ENSINO** tem vários registros em vigor ("GABARITO", "G GABARITO", "CURSO E COLÉGIO GABARITO", "G GABARITO SISTEMA DE ENSINO"). Muitos pedidos de terceiros com "gabarito" estão arquivados ou indeferidos.
+- Mais próximos de **Ganbaritto**: **GABARITTO** (classe 42, engenharia/maquetes, em vigor até 17/04/2028; classe 37, em vigor até 05/09/2027) e **GABARITTA** (Uninter, classes 41 e 16, aguardando recurso contra indeferimento).
+- Leitura: não há bloqueio evidente, mas "gabarito" é termo muito disputado em educação e a parte distintiva do nome é *ganbatte*. Antes de depositar ou divulgar em escala: ler o despacho do indeferimento da GABARITTA e consultar um agente de propriedade industrial. Não é parecer jurídico.
+- **Despacho da GABARITTA (proc. 909592659, classe 41):** indeferida em 17/04/2018 por imitar marcas anteriores ("GABARITA PORTUGUÊS", "gabaritou", "GABARITO EVENTOS"); recurso não provido e decisão mantida em 10/09/2019. Ou seja, o INPI tratou variações de *gabarit-* como colidentes entre si, mesmo com sufixos e atividades diferentes. Isso eleva o risco do nome na classe 41 (educação). Rever a leitura acima nessa direção.
+- Pendente: WIPO, domínios (`ganbaritto.com.br`, `.com`, `.app`).
+
 ---
 
 ## Ponto de retomada
-Última versão publicada: 0.5.8. A 0.5.9 fecha a Fase A. Próximo passo: Fase B (0.6.0), depois das duas decisões listadas nela.
+Última versão publicada: 0.5.9. A 0.6.0 (Fase B) está pronta para validar. Próximo passo: Fase C (0.6.1), com `topic` por questão e relatório por assunto.

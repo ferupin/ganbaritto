@@ -1,6 +1,6 @@
 "use client";
 
-import { memo } from "react";
+import { memo, useState } from "react";
 import { RichText } from "@/components/math/RichText";
 import type { OpenQuestion } from "@/core/schema";
 import { isAnswered } from "@/core/score";
@@ -27,6 +27,8 @@ export const OpenCard = memo(function OpenCard({
   const answer = useRunner(examId, (s) => s.attempt.answers[q.id]);
   const grade = useRunner(examId, (s) => s.attempt.grades[q.id]);
   const locked = useRunner(examId, (s) => s.attempt.finished);
+  const study = useRunner(examId, (s) => s.attempt.mode === "study");
+  const [peek, setPeek] = useState(false);
   const { setAnswer, setGrade } = storeFor(examId).getState();
 
   const answered = isAnswered(q, answer ? { [q.id]: answer } : {});
@@ -54,9 +56,14 @@ export const OpenCard = memo(function OpenCard({
         onChange={(e) => setAnswer(q.id, e.target.value)}
       />
 
-      {locked && (
-        <>
-          <div className="mt-3 rounded-lg border border-dashed border-line-strong bg-paper-2 px-3.5 py-3 text-[15px] print:hidden">
+      {study && !locked && answered && (
+        <button type="button" className="btn btn-sm mt-2 print:hidden" onClick={() => setPeek((v) => !v)} aria-expanded={peek}>
+          {peek ? t("question.studyHide") : t("question.studyShow")}
+        </button>
+      )}
+
+      {(locked || (study && peek && answered)) && (
+        <div className="mt-3 rounded-lg border border-dashed border-line-strong bg-paper-2 px-3.5 py-3 text-[15px] print:hidden">
             <h4 className="text-sm font-bold text-muted">{t("question.expected")}</h4>
             <div><RichText text={q.expectedAnswer} /></div>
             {q.keyConcepts.length > 0 && (
@@ -75,8 +82,11 @@ export const OpenCard = memo(function OpenCard({
                 <li key={i}><RichText text={c} /></li>
               ))}
             </ul>
-          </div>
+        </div>
+      )}
 
+      {locked && (
+        <>
           {!answered ? (
             <p className="callout callout-warn print:hidden">
               <span className="badge badge-muted">{t("question.noAnswerBadge")}</span>{" "}

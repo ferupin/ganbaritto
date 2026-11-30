@@ -14,6 +14,10 @@ export interface RunnerState {
   hydrate: (attempt: Attempt, resumed: boolean, storageOk: boolean) => void;
   setAnswer: (id: string, value: string) => void;
   setGrade: (id: string, g: { points?: number; comment?: string }) => void;
+  /** Só vale antes de responder qualquer coisa e antes de finalizar. */
+  setMode: (mode: "normal" | "study") => void;
+  /** Abre uma tentativa nova só com estas questões (a anterior fica no histórico). */
+  startReview: (ids: string[]) => void;
   finish: () => void;
   reset: () => void;
   setSave: (s: SaveStatus) => void;
@@ -35,6 +39,14 @@ function create(): StoreApi<RunnerState> {
       set((s) => ({
         attempt: { ...s.attempt, grades: { ...s.attempt.grades, [id]: g } },
       })),
+    setMode: (mode) =>
+      set((s) => {
+        if (s.attempt.finished || Object.keys(s.attempt.answers).length > 0) return s;
+        const { mode: _old, ...rest } = s.attempt;
+        void _old;
+        return { attempt: mode === "study" ? { ...rest, mode } : rest };
+      }),
+    startReview: (ids) => set((s) => ({ attempt: newAttempt({ only: ids }), resumed: false })),
     finish: () =>
       set((s) => ({
         attempt: { ...s.attempt, finished: true, finishedAt: new Date().toISOString() },

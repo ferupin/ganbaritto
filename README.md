@@ -5,7 +5,7 @@
 
 [![CI](https://github.com/ferupin/ganbaritto/actions/workflows/ci.yml/badge.svg)](https://github.com/ferupin/ganbaritto/actions/workflows/ci.yml)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-263b50.svg)](LICENSE)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-0.5.9-ef8c69.svg)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-0.6.0-ef8c69.svg)
 
 **Seu material de estudo, a partir da sua realidade.** O Ganbaritto ajuda pais e alunos a montar simulados de apoio com qualquer IA e a praticar com eles, sem criar conta e sem servidor. Você pede para a IA criar um banco de questões em um arquivo `.json`, importa aqui, resolve, corrige e acompanha a evolução. Tudo fica no seu navegador.
 
@@ -22,7 +22,7 @@ O app não substitui o professor nem a escola. Questões geradas por IA podem te
 1. **Criar com IA:** um formulário (aluno, escola, disciplina, assuntos, quantidades, nível) monta o pedido para a IA enquanto você digita. Ele já diz à IA que você enviará fotos ou texto e que ela deve devolver um único `.json`.
 2. **Importar:** cole ou envie o arquivo. O app valida, explica os problemas em português e mostra uma **pré-visualização com o gabarito** antes de salvar. Se houver erro, há um pedido de correção pronto para colar na mesma conversa da IA.
 3. **Resolver:** prova em uma página, com progresso, salvamento automático e retomada. Fórmulas de matemática e química (KaTeX). Tema claro e escuro.
-4. **Corrigir:** objetivas automáticas; discursivas com correção assistida (rubrica de 0 a 3 do projeto, **não** é escala oficial). Não há nota final enquanto houver discursiva pendente. Depois de corrigida, um botão leva de uma questão errada à próxima.
+4. **Corrigir:** objetivas automáticas; discursivas com correção assistida (rubrica de 0 a 3 do projeto, **não** é escala oficial). Não há nota final enquanto houver discursiva pendente. Depois de corrigida, um botão leva de uma questão errada à próxima, e outro abre uma nova tentativa só com as que você errou. Quem prefere aprender a testar pode escolher o **modo estudo**, que corrige cada objetiva na hora.
 5. **Acompanhar:** histórico das últimas 30 tentativas.
 6. **Guardar e imprimir:** backup e restauração em `/dados`, e impressão em três saídas (caderno, gabarito e prova corrigida).
 
@@ -56,13 +56,14 @@ O site é 100% estático (`output: "export"`): a pasta `out/` serve em qualquer 
 O app **não envia** suas respostas nem seus bancos para servidor algum. Os dados ficam no armazenamento do seu navegador; use `/dados` para fazer backup. Limpar os dados do navegador apaga tudo, por isso o app lembra de fazer backup. A hospedagem (por exemplo, a Vercel) pode registrar acessos, como qualquer site.
 
 ## Estado do projeto
-Versão atual: **0.5.9** (histórico em `docs/CHANGELOG.md` e na página `/versoes` do app).
+Versão atual: **0.6.0** (histórico em `docs/CHANGELOG.md` e na página `/versoes` do app).
 
 - [x] 0.1 a 0.3: importar, resolver, corrigir, histórico, criar com IA, catálogo de exemplos do 1º ao 9º ano
 - [x] 0.4: fórmulas (KaTeX), revisão das questões erradas, botão de topo
 - [x] 0.5: backup, pré-visualização, impressão, testes de ponta a ponta e CI
 - [x] 0.5.3 a 0.5.9: identidade visual Ganbaritto, folha e cartões cremes no tema escuro, etiquetas por cor, textura de fundo
-- [ ] Próximas fases: ciclo de aprender (refazer só as que errei), conteúdo além do texto, uso offline instalável. Veja `docs/ROADMAP.md`.
+- [x] 0.6: refazer só as questões que errei e modo estudo
+- [ ] Próximas fases: relatório por assunto, editar questões no app, conteúdo além do texto, uso offline instalável. Veja `docs/ROADMAP.md`.
 
 Não verificado ainda: impressão em papel real, uso offline, leitura com leitor de tela (há um roteiro em `docs/a11y-checklist.md`) e se o nome está livre (INPI, WIPO, domínios).
 

@@ -25,7 +25,10 @@ export const McCard = memo(function McCard({
   examId: string;
 }) {
   const answer = useRunner(examId, (s) => s.attempt.answers[q.id]);
-  const locked = useRunner(examId, (s) => s.attempt.finished);
+  const finished = useRunner(examId, (s) => s.attempt.finished);
+  const study = useRunner(examId, (s) => s.attempt.mode === "study");
+  // Modo estudo: respondeu, já vê a correção e a questão trava (não dá para "ver e trocar").
+  const locked = finished || (study && answer !== undefined);
   const setAnswer = storeFor(examId).getState().setAnswer;
 
   return (

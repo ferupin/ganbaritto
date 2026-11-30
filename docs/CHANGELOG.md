@@ -3,6 +3,21 @@
 Também aparece no app, em `/versoes`. A fonte dos dados é `src/changelog/entries.ts`; um teste confere que as duas listas batem.
 Versões seguem o padrão X.Y.Z: função nova aumenta o Y, correção aumenta o Z, quebra de compatibilidade aumenta o X.
 
+## 0.6.0 (2026-11-30)
+
+Refazer só as questões que errei e modo estudo, que corrige cada objetiva na hora.
+
+**Novidades**
+- **Refazer só as que errei:** depois de corrigir a prova, um botão abre uma nova tentativa só com as questões erradas, em branco ou com nota baixa. A numeração continua a da prova original. As discursivas ainda sem correção não entram. O resultado da prova anterior continua no histórico.
+- **Modo estudo**, escolhido antes de começar: cada objetiva mostra a resposta certa e a explicação assim que você marca, e a questão trava. Nas discursivas, um botão compara o que você escreveu com a resposta esperada. O histórico marca essas tentativas como estudo.
+- O histórico marca as tentativas de revisão e de estudo com etiquetas.
+
+**Mudanças**
+- O cartão do banco na biblioteca mostra o último resultado da prova inteira, sem contar as revisões (que têm poucas questões e dariam um percentual enganoso).
+
+**Por dentro**
+- A tentativa e o histórico ganharam campos opcionais (`mode`, `only`, `review`, `study`). Dados e backups antigos continuam válidos. Nova função `subsetExam` e testes unitários e de navegador do fluxo.
+
 ## 0.5.9 (2026-11-29)
 
 O item Dados do menu só acende quando há motivo: backup pendente ou espaço quase cheio.

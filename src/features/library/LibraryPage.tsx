@@ -21,7 +21,8 @@ function readStatus(exams: Exam[]): Record<string, ExamStatus> {
   const st: Record<string, ExamStatus> = {};
   for (const e of exams) {
     const a = loadAttempt(e.id);
-    const last = loadHistory(e.id).at(-1);
+    // Revisões (só as questões erradas) não representam a prova inteira: o cartão mostra a última completa.
+    const last = loadHistory(e.id).filter((h) => !h.review).at(-1);
     st[e.id] = {
       answered: countAnswered(e, a.answers),
       finished: a.finished,

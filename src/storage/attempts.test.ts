@@ -1,0 +1,65 @@
+import { describe, expect, it } from "vitest";
+import { AttemptSchema, HistoryEntrySchema, newAttempt } from "./attempts";
+
+describe("tentativa: campos novos (modo estudo e revisão)", () => {
+  it("tentativa antiga, sem os campos novos, continua válida", () => {
+    const r = AttemptSchema.safeParse({
+      attemptId: "a",
+      answers: { q1: "a" },
+      grades: {},
+      finished: true,
+      updatedAt: "2026-01-01T00:00:00.000Z",
+    });
+    expect(r.success).toBe(true);
+    if (r.success) {
+      expect(r.data.mode).toBeUndefined();
+      expect(r.data.only).toBeUndefined();
+    }
+  });
+  it("newAttempt guarda só o que foi pedido", () => {
+    expect(newAttempt().only).toBeUndefined();
+    expect(newAttempt().mode).toBeUndefined();
+    expect(newAttempt({ mode: "normal" }).mode).toBeUndefined();
+    expect(newAttempt({ mode: "study" }).mode).toBe("study");
+    expect(newAttempt({ only: ["q2", "q5"] }).only).toEqual(["q2", "q5"]);
+    expect(newAttempt({ only: [] }).only).toBeUndefined();
+  });
+  it("valores estragados viram 'sem modo' e 'prova inteira', sem derrubar a tentativa", () => {
+    const r = AttemptSchema.safeParse({
+      attemptId: "a",
+      answers: {},
+      grades: {},
+      finished: false,
+      updatedAt: "x",
+      mode: "banana",
+      only: "q1",
+    });
+    expect(r.success).toBe(true);
+    if (r.success) {
+      expect(r.data.mode).toBeUndefined();
+      expect(r.data.only).toBeUndefined();
+    }
+  });
+});
+
+describe("histórico: marcas de revisão e estudo", () => {
+  const base = {
+    attemptId: "a",
+    date: "2026-01-01T00:00:00.000Z",
+    hits: 1,
+    objectiveTotal: 2,
+    objectivePercent: 50,
+    earned: 1,
+    max: 2,
+    percent: 50,
+    final: true,
+  };
+  it("entrada antiga continua válida", () => {
+    const r = HistoryEntrySchema.safeParse(base);
+    expect(r.success).toBe(true);
+  });
+  it("aceita review e study", () => {
+    const r = HistoryEntrySchema.safeParse({ ...base, review: true, study: true });
+    expect(r.success && r.data.review && r.data.study).toBe(true);
+  });
+});
