@@ -449,14 +449,6 @@
   .katex {
     font-size: 1.08em;
   }
-  /* A cópia acessível (MathML) fica escondida num quadrado de 1px. Sem âncora, ele nasce onde
-     o texto estiver; se a fórmula começar no fim da linha, esse 1px passa da borda e cria rolagem
-     horizontal (visto só no CI). Ancorado 1px à esquerda do início da fórmula, nunca passa. */
-  .katex .katex-mathml {
-    left: 0;
-    top: 0;
-    margin-left: -1px;
-  }
   .option .katex-display,
   .question .katex-display {
     margin: 0.4em 0;

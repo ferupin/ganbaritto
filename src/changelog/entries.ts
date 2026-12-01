@@ -37,7 +37,7 @@ export const entries: ChangelogEntry[] = [
       ],
       internal: [
         "A tentativa e o histórico ganharam campos opcionais (mode, only, review, study). Dados e backups antigos continuam válidos. Nova função subsetExam e testes unitários e de navegador do fluxo.",
-        "A cópia escondida das fórmulas (KaTeX MathML) agora é ancorada no início da fórmula, para nunca gerar 1px de rolagem horizontal em telas de 360 px (visto só no CI). Testes de navegador estabilizados.",
+        "Corrigido 1px de rolagem horizontal em telas de 360 px (visto só no CI): o aviso ao lado de \"Refazer só as que errei\" não é mais espremido em telas estreitas: ele passa para a linha de baixo. Testes de navegador estabilizados.",
       ],
     },
   },

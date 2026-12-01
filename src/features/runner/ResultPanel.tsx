@@ -108,7 +108,7 @@ export function ResultPanel({ exam }: { exam: Exam }) {
               <RotateCcw size={18} aria-hidden="true" />
               {t("runner.reviewAgain", { n: targets.length })}
             </button>
-            <span className="min-w-0 flex-1 text-sm text-muted">{t("runner.reviewAgainHint")}</span>
+            <span className="min-w-[12rem] flex-1 text-sm text-muted" data-testid="redo-hint">{t("runner.reviewAgainHint")}</span>
           </div>
         ) : (
           <p className="text-sm font-bold">

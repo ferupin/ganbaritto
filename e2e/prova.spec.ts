@@ -91,6 +91,9 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
     expect(n.x + n.width).toBeLessThanOrEqual(t.x + 1);
     // se falhar, a mensagem lista, do mais largo para o mais estreito, o que chega perto da borda
     // (ignora o miolo escondido do KaTeX e os desenhos SVG, que já são cortados)
+    // o aviso ao lado de "Refazer só as que errei" quebra de linha em vez de ser espremido (e vazar)
+    const hint = await page.getByTestId("redo-hint").boundingBox();
+    if (hint) expect(hint.width).toBeGreaterThan(150);
     const overflow = await page.evaluate(() => {
       const W = innerWidth;
       const near: { s: string; r: number }[] = [];
@@ -107,11 +110,6 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
       const de = document.documentElement;
       return { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth, innerWidth: W, near: near.slice(0, 12).map((n) => n.s) };
     });
-    // a cópia escondida das fórmulas nunca pode ultrapassar a borda direita
-    const mathOut = await page.evaluate(() =>
-      Array.from(document.querySelectorAll(".katex-mathml")).filter((m) => m.getBoundingClientRect().right > innerWidth).length,
-    );
-    expect(mathOut).toBe(0);
     const culprits = overflow.scrollWidth > overflow.innerWidth ? await findOverflowCulprits(page) : null;
     expect(overflow.scrollWidth, JSON.stringify({ ...overflow, culprits })).toBeLessThanOrEqual(overflow.innerWidth);
     await ctx.close();
