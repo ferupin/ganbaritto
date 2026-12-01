@@ -32,11 +32,19 @@ const TableSchema = z
     });
   });
 
+/** Assunto da questão (ex.: "Frações"). Opcional; vazio vale como ausente; máx. 60 caracteres. */
+const TopicSchema = z
+  .string()
+  .trim()
+  .transform((v) => v.slice(0, 60) || undefined)
+  .optional();
+
 const MultipleChoiceSchema = z
   .object({
     type: z.literal("multiple_choice"),
     id: nonEmpty("o id da questão"),
     title: z.string().optional(),
+    topic: TopicSchema,
     /** Texto de apoio / situação do cotidiano antes da pergunta. */
     context: z.string().optional(),
     prompt: nonEmpty("o enunciado"),
@@ -71,6 +79,7 @@ const OpenSchema = z.object({
   type: z.literal("open"),
   id: nonEmpty("o id da questão"),
   title: z.string().optional(),
+  topic: TopicSchema,
   context: z.string().optional(),
   prompt: nonEmpty("o enunciado"),
   table: TableSchema.optional(),

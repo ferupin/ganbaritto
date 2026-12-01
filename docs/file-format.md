@@ -15,10 +15,12 @@ Um arquivo válido na versão 1 continua válido. Mudanças futuras são **aditi
 - `parts[]`: `id`, `title`, `questions[]`
 
 ### Questão `multiple_choice`
-`id`, `prompt`, `options[]` (2 a 6, `{id, text}`), `answer` (id de uma opção), `explanation`, `points` (padrão 1). Opcionais: `title`, `context`, `statements[]`, `table`.
+`id`, `prompt`, `options[]` (2 a 6, `{id, text}`), `answer` (id de uma opção), `explanation`, `points` (padrão 1). Opcionais: `title`, `topic`, `context`, `statements[]`, `table`.
 
 ### Questão `open`
-`id`, `prompt`, `expectedAnswer`, `keyConcepts[]`, `criteria[]`, `maxPoints` (padrão 3). Opcionais: `title`, `context`, `table`.
+`id`, `prompt`, `expectedAnswer`, `keyConcepts[]`, `criteria[]`, `maxPoints` (padrão 3). Opcionais: `title`, `topic`, `context`, `table`.
+
+`topic` é o assunto da questão em poucas palavras (ex.: `"Frações"`), usado no relatório "Por assunto". Texto sem espaços nas pontas, no máximo 60 caracteres (o que passar é cortado; vazio vale como ausente). Sem `topic`, o assunto é o título da parte (`parts[].title`). Use sempre a mesma grafia para o mesmo assunto, pois o relatório agrupa por texto igual.
 
 IDs de questão são únicos no arquivo. O padrão do projeto é 4 alternativas (a a d), uma correta.
 

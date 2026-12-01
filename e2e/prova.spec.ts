@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { answerAndFinish, catalog, findOverflowCulprits, expectNoA11yViolations, questionsOf } from "./helpers";
+import { answerAndFinish, catalog, findOverflowCulprits, expectNoA11yViolations, questionsOf, setTheme } from "./helpers";
 
 const mat = catalog("matematica-8ano.json");
 const qs = questionsOf(mat);
@@ -114,4 +114,41 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
     expect(overflow.scrollWidth, JSON.stringify({ ...overflow, culprits })).toBeLessThanOrEqual(overflow.innerWidth);
     await ctx.close();
   });
+
+  for (const theme of ["light", "dark"] as const) {
+    test(`botão de topo (${theme}): fora da folha, colado nela e com cor que contrasta com a mesa`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const page = await ctx.newPage();
+      await setTheme(page, theme);
+      await page.goto(url);
+      const top = page.locator(".scroll-top");
+      // repete a rolagem até o botão aparecer (a página pode ainda estar montando)
+      await expect
+        .poll(async () => {
+          await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+          return top.getAttribute("data-show");
+        })
+        .toBe("true");
+      await page.waitForTimeout(300);
+      const sheet = (await page.locator("article.sheet").boundingBox())!;
+      const btn = (await top.boundingBox())!;
+      // fora da folha (à direita dela) e perto: de 4 a 40 px de distância
+      expect(btn.x).toBeGreaterThanOrEqual(sheet.x + sheet.width + 4);
+      expect(btn.x - (sheet.x + sheet.width)).toBeLessThan(40);
+      // contraste do botão contra a mesa (razão WCAG), para ser notado sem gritar
+      const ratio = await page.evaluate(() => {
+        const lin = (c: number) => (c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        const L = (css: string) => {
+          const [r, g, b] = (css.match(/\d+(\.\d+)?/g) ?? ["0", "0", "0"]).slice(0, 3).map(Number);
+          return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+        };
+        const a = L(getComputedStyle(document.querySelector(".scroll-top")!).backgroundColor);
+        const b = L(getComputedStyle(document.body).backgroundColor);
+        const [hi, lo] = a > b ? [a, b] : [b, a];
+        return (hi + 0.05) / (lo + 0.05);
+      });
+      expect(ratio, "contraste do botão contra a mesa").toBeGreaterThan(2);
+      await ctx.close();
+    });
+  }
 });

@@ -41,6 +41,12 @@ describe("prompt", () => {
     buildSkeleton(f);
     expect(templateExam.parts[0].questions.some((q) => q.type === "open")).toBe(true);
   });
+  it("o pedido pede o assunto (topic) em toda questão e o esqueleto traz o campo", () => {
+    const p = buildPrompt(f);
+    expect(p).toContain('"topic"');
+    expect(p).toContain("EXATAMENTE o mesmo nome");
+    expect(JSON.stringify(buildSkeleton(f))).toContain('"topic"');
+  });
   it("pedido de imagens traz o fluxo e as regras", () => {
     const p = buildPrompt(f);
     expect(p).toContain("Pronto, pode enviar as imagens.");

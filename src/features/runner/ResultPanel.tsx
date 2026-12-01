@@ -8,6 +8,7 @@ import type { Exam } from "@/core/schema";
 import { reviewTargets } from "@/core/score";
 import { t } from "@/i18n";
 import { storeFor, useRunner } from "./store";
+import { TopicReport } from "./TopicReport";
 import { useResult } from "./useResult";
 
 /** Resultado da prova corrigida. A nota final só aparece sem discursivas pendentes. */
@@ -101,6 +102,7 @@ export function ResultPanel({ exam }: { exam: Exam }) {
           )}
         </div>
       </div>
+      <TopicReport exam={exam} />
       <div className="mt-4 border-t border-accent-line pt-3">
         {targets.length > 0 ? (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

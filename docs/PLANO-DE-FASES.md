@@ -10,8 +10,8 @@ Este é o documento que usamos para **lembrar e agir**: cada fase tem entrega, c
 - Marque `[x]` quando uma etapa for entregue e registre o ponto de retomada no fim do arquivo.
 
 ## Estado
-- Publicada no repositório: **0.5.9**
-- Em andamento: **0.6.0** (Fase B)
+- Publicada no repositório: **0.6.0**
+- Em andamento: **0.6.1** (Fase C, relatório por assunto)
 
 ---
 
@@ -39,11 +39,11 @@ Este é o documento que usamos para **lembrar e agir**: cada fase tem entrega, c
 **Ainda não verificado:** uso com criança/aluno real (o texto das etiquetas e dos botões pode precisar de ajuste); impressão da tentativa de revisão (imprime só as questões revisadas).
 
 ## Fase C, 0.6.1: Onde estudar agora
-- [ ] Campo opcional `topic` por questão (compatível: bancos sem ele continuam válidos; `docs/file-format.md` e o pedido à IA atualizados).
-- [ ] Relatório por assunto: acertos por `topic` nas últimas tentativas, com "comece por aqui".
-- [ ] Cronômetro opcional e alternativas embaralhadas por tentativa (ids não mudam).
+- [x] Campo opcional `topic` por questão (compatível: bancos sem ele continuam válidos; `docs/file-format.md` e o pedido à IA atualizados). Sem `topic`, vale o título da parte.
+- [x] Relatório por assunto: pontos por assunto na prova corrigida e somados nas provas inteiras anteriores, com "Comece por aqui" (feito na 0.6.1).
+- [ ] Cronômetro opcional e alternativas embaralhadas por tentativa (ids não mudam). **Adiado para a 0.6.2.**
 
-**Decisão sua:** o `topic` é incentivado no pedido à IA (mais trabalho para a IA, melhor relatório)? (sugestão: sim, opcional).
+**Decisão tomada:** o `topic` é pedido à IA em toda questão (opcional no arquivo).
 
 ## Fase D, 0.7.0: Corrigir o que a IA errou, sem sair do app
 - [ ] Editar o gabarito e o texto de uma questão no próprio app, com aviso "alterado por você" e opção de desfazer.
@@ -83,4 +83,4 @@ Itens que dependem de você ou de verificação real:
 ---
 
 ## Ponto de retomada
-Última versão publicada: 0.5.9. A 0.6.0 (Fase B) está pronta para validar. Próximo passo: Fase C (0.6.1), com `topic` por questão e relatório por assunto.
+Última versão publicada: 0.6.0. A 0.6.1 (Fase C: `topic` e relatório por assunto, mais ajustes de visual) está pronta para validar. Próximo passo: 0.6.2 (cronômetro e alternativas embaralhadas), depois Fase D.

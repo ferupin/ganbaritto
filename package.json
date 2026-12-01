@@ -1,6 +1,6 @@
 {
   "name": "ganbaritto",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Plataforma de simulados escolares a partir de bancos de questões em JSON. Sem backend, sem banco de dados.",
   "scripts": {

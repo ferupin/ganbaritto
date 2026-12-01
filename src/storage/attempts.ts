@@ -67,6 +67,11 @@ export const HistoryEntrySchema = z.object({
   review: z.boolean().optional().catch(undefined),
   /** Resolvida no modo estudo (viu as respostas durante a prova). */
   study: z.boolean().optional().catch(undefined),
+  /** Pontos por assunto, para o relatório "nas últimas tentativas". */
+  topics: z
+    .array(z.object({ topic: z.string(), earned: z.number(), max: z.number() }))
+    .optional()
+    .catch(undefined),
 });
 export type HistoryEntry = z.output<typeof HistoryEntrySchema>;
 

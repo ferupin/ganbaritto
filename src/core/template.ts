@@ -24,6 +24,7 @@ export const templateExam = {
           type: "multiple_choice",
           id: "q01",
           title: "Título curto da questão",
+          topic: "Assunto em poucas palavras",
           context:
             "Situação do cotidiano ou definição em uma ou duas frases (opcional).",
           prompt: "Pergunta clara e direta?",
@@ -41,6 +42,7 @@ export const templateExam = {
           type: "multiple_choice",
           id: "q02",
           title: "Análise de afirmativas",
+          topic: "Assunto em poucas palavras",
           prompt: "Analise as afirmativas:",
           statements: [
             "Primeira afirmativa.",
@@ -62,6 +64,7 @@ export const templateExam = {
           type: "open",
           id: "q03",
           title: "Questão discursiva",
+          topic: "Assunto em poucas palavras",
           prompt: "Explique com suas palavras...",
           expectedAnswer: "Modelo de resposta completa para o responsável comparar.",
           keyConcepts: ["conceito essencial 1", "conceito essencial 2"],
