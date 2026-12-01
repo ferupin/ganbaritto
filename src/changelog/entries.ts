@@ -23,6 +23,27 @@ export const kindOrder: ChangeKind[] = ["added", "changed", "fixed", "data", "in
 
 export const entries: ChangelogEntry[] = [
   {
+    version: "0.6.1",
+    date: "2026-12-01",
+    summary: "Relatório por assunto: onde o aluno foi bem e por onde começar a estudar. Ajustes de visual no rodapé, na barra de revisão e no botão de topo.",
+    changes: {
+      added: [
+        "Por assunto: na prova corrigida, um cartão por assunto mostra o percentual, os pontos e uma barra, com a etiqueta \"Comece por aqui\" nos assuntos mais fracos (abaixo de 80%). Se há provas inteiras anteriores, aparece também o desempenho somado delas (\"últimas N provas\"). Aparece com 2 assuntos ou mais e não aparece na revisão das erradas.",
+        "Campo topic (opcional) em cada questão do arquivo do banco, com o assunto em poucas palavras. Sem ele, o assunto é o título da parte, então todos os bancos que você já tem ganham o relatório. O pedido à IA agora pede o topic em toda questão, sempre com o mesmo nome para o mesmo assunto.",
+      ],
+      changed: [
+        "Dados e backup saiu do rodapé: fica só no menu do topo.",
+        "A barra de revisão (depois de corrigir) tem fundo um degrau mais claro que a mesa no tema escuro, com filete coral no topo e um fio de luz ao redor, no mesmo estilo da barra de ações.",
+        "O botão de voltar ao topo fica fora da folha e colado nela, com cor própria que contrasta com a mesa nos dois temas (azul-marinho no claro, azul-acinzentado claro no escuro, com borda coral). Em telas estreitas, sem espaço fora da folha, continua no canto da tela.",
+      ],
+      internal: [
+        "Novo src/core/topics.ts (pontos por assunto, \"comece por aqui\", soma entre tentativas) e componente TopicReport. O histórico guarda topics (opcional; entradas antigas continuam válidas). O topic vazio vale como ausente e é cortado em 60 caracteres.",
+        "Testes unitários e de navegador novos; o teste do botão de topo mede a posição e a razão de contraste.",
+        "Fica para a 0.6.2: cronômetro opcional e alternativas embaralhadas por tentativa.",
+      ],
+    },
+  },
+  {
     version: "0.6.0",
     date: "2026-11-30",
     summary: "Refazer só as questões que errei e modo estudo, que corrige cada objetiva na hora.",

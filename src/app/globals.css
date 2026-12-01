@@ -455,8 +455,13 @@
   }
 
   /* Revisão pós-correção e voltar ao topo */
+  /* Barra flutuante da revisão: mesmo princípio da barra de ações. Fundo um degrau mais claro
+     que a mesa (no escuro não se funde com ela), filete coral no topo e um fio de luz ao redor. */
   .review-nav {
-    @apply fixed bottom-4 left-4 right-20 z-20 flex items-center gap-2 rounded-2xl border border-line-strong bg-paper px-3 py-2 text-ink shadow-sheet sm:left-1/2 sm:right-auto sm:-translate-x-1/2 print:hidden;
+    @apply fixed bottom-4 left-4 right-20 z-20 flex items-center gap-2 rounded-2xl border border-line-strong border-t-[3px] border-t-accent bg-paper-2 px-3 py-2 text-ink print:hidden sm:left-1/2 sm:right-auto sm:-translate-x-1/2;
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent),
+      0 10px 26px -10px rgb(0 0 0 / 0.45);
   }
   /* Destaque amigável: um brilho suave que entra rápido e se dissolve devagar. */
   .question[data-flash="on"] {
@@ -465,8 +470,26 @@
   .question:focus {
     outline: none;
   }
+  /* Botão de topo: fora da folha e colado a ela (no canto de baixo, ao lado da folha), com cor
+     própria que contrasta com a mesa nos dois temas. Em telas estreitas, sem espaço fora da
+     folha, fica no canto da tela. */
   .scroll-top {
-    @apply fixed bottom-4 right-4 z-20 grid size-12 place-items-center rounded-full border border-line-strong bg-paper text-ink shadow-sheet transition-[opacity,translate] duration-200 hover:bg-paper-2 print:hidden;
+    @apply fixed bottom-4 z-20 grid size-12 place-items-center rounded-full border-2 border-accent shadow-sheet transition-[opacity,translate,background-color,color] duration-200 print:hidden;
+    right: max(1rem, calc(50% - 502px));
+    background-color: var(--ink);
+    color: var(--desk);
+  }
+  .scroll-top:hover {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  :root[data-theme="dark"] .scroll-top {
+    background-color: var(--line-strong);
+    color: var(--desk);
+  }
+  :root[data-theme="dark"] .scroll-top:hover {
+    background-color: var(--accent);
+    color: var(--accent-ink);
   }
   .scroll-top[data-show="false"] {
     @apply pointer-events-none translate-y-3 opacity-0;

@@ -3,6 +3,7 @@
 import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Exam } from "@/core/schema";
+import { topicStats, toScores } from "@/core/topics";
 import { t } from "@/i18n";
 import { useToast } from "@/components/ui/ToastProvider";
 import { loadHistory, upsertHistory, type HistoryEntry } from "@/storage/attempts";
@@ -38,6 +39,7 @@ export function HistoryPanel({ exam }: { exam: Exam }) {
       max: result.max,
       percent: result.percent,
       final: result.final,
+      topics: toScores(topicStats(exam, a.answers, a.grades)),
       ...(a.only ? { review: true } : {}),
       ...(a.mode === "study" ? { study: true } : {}),
     });

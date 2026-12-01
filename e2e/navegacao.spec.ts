@@ -2,13 +2,15 @@ import { expect, test } from "@playwright/test";
 import { expectNoA11yViolations, setTheme } from "./helpers";
 
 test.describe("navegação e visual", () => {
-  test("home: exemplos fechados, versões e dados no rodapé (não no topo)", async ({ page }) => {
+  test("home: exemplos fechados, versões no rodapé (não no topo) e Dados só no menu", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("details.disclosure")).toBeVisible();
     expect(await page.locator("details.disclosure").evaluate((d: HTMLDetailsElement) => d.open)).toBe(false);
     await expect(page.locator("header").getByRole("link", { name: /Versões/ })).toHaveCount(0);
     await expect(page.locator("footer").getByRole("link", { name: /Versões e mudanças/ })).toBeVisible();
-    await expect(page.locator("footer").getByRole("link", { name: "Dados e backup" })).toBeVisible();
+    // Dados e backup mora só no menu do topo (não se repete no rodapé)
+    await expect(page.locator("footer").getByRole("link", { name: /Dados/ })).toHaveCount(0);
+    await expect(page.locator("header nav").getByRole("link", { name: /Dados/ })).toBeVisible();
   });
 
   test("menu: bandeja sem contorno e traço no hover; 'Dados' só destaca com motivo", async ({ page }) => {

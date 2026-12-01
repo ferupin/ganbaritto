@@ -1,4 +1,4 @@
-import { HardDriveDownload, History } from "lucide-react";
+import { History } from "lucide-react";
 import Link from "next/link";
 import { appVersion, brand, links } from "@/config";
 import { GithubIcon } from "../ui/GithubIcon";
@@ -20,14 +20,6 @@ export function Footer() {
         >
           <History size={12} aria-hidden="true" />
           {t("footer.versions")}
-        </Link>
-        <span aria-hidden="true">·</span>
-        <Link
-          href="/dados"
-          className="inline-flex items-center gap-1 text-muted underline-offset-2 hover:text-accent-text"
-        >
-          <HardDriveDownload size={12} aria-hidden="true" />
-          {t("footer.data")}
         </Link>
       </p>
       <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5">

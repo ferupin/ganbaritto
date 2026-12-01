@@ -26,6 +26,8 @@ test.describe("Tema escuro: folha creme, foco suave e changelog em cartões", ()
     await expect(nav).toBeVisible();
     const navBg = await nav.evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(lum(navBg), "a barra de revisão fica escura sobre a folha").toBeLessThan(0.3);
+    // e não se funde com a mesa: precisa ser mais clara que o fundo da página
+    expect(lum(navBg), "a barra de revisão é um degrau mais clara que a mesa").toBeGreaterThan(lum(deskBg) + 0.03);
 
     await expectNoA11yViolations(page);
   });

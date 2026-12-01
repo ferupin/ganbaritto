@@ -91,7 +91,7 @@ Correto/errado têm texto e ícone. Campo inválido tem borda vermelha **e** men
 - `PrintMenu`: botão com `aria-haspopup="menu"`; fecha com Esc ou clique fora; "Prova corrigida" fica desabilitada até corrigir. `PrintView` só existe no papel.
 
 ## Revisão e topo
-`ReviewNav` (barra fixa embaixo, só com a prova corrigida) destaca a questão com `data-flash`; com movimento reduzido o destaque é estático. `ScrollTopButton` fica fixo à direita e a revisão deixa 5rem livres para ele.
+`ReviewNav` (barra fixa embaixo, só com a prova corrigida) destaca a questão com `data-flash`; com movimento reduzido o destaque é estático. `ScrollTopButton` fica fixo embaixo, fora da folha e colado nela quando há espaço (`right: max(1rem, calc(50% - 502px))`); em tela estreita vai para o canto e a revisão deixa 5rem livres para ele. Cor própria que contrasta com a mesa: `--ink` sobre `--desk` no claro, `--line-strong` sobre `--desk` no escuro, borda coral nos dois (o teste mede a razão de contraste, mínimo 2:1). A barra de revisão usa `bg-paper-2` (um degrau mais claro que a mesa no escuro), filete coral no topo e fio de luz ao redor, como a barra de ações.
 
 ## Campos
 Campo preenchido tem fundo mais claro e uma barra de destaque à esquerda (`.input:not(:placeholder-shown)`), por isso todo campo precisa de `placeholder`.
@@ -112,3 +112,6 @@ Encorajadora, direta, em português. Sem gírias. Exemplos: "Cada tentativa cont
 3. **Cores**: os dois blocos de tokens no topo de `globals.css` e `themeColor` em `layout.tsx`. Rode `npx vitest run src/design`.
 4. **Fontes**: os imports em `src/app/layout.tsx` e `--font-display`/`--font-sans` em `globals.css`.
 5. **Documentos**: `LICENSE`, `README.md`, `THIRD_PARTY_NOTICES.md` (`npm run licenses`).
+
+## Relatório por assunto
+`TopicReport` (dentro do resultado): um cartão por assunto com percentual, pontos e barra. A etiqueta "Comece por aqui" (`badge-warm`) marca até 2 assuntos abaixo de 80% (`WEAK_BELOW` em `src/core/topics.ts`). A barra é só reforço visual (`role="img"` com rótulo); toda a informação também está em texto.
