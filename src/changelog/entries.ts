@@ -23,6 +23,25 @@ export const kindOrder: ChangeKind[] = ["added", "changed", "fixed", "data", "in
 
 export const entries: ChangelogEntry[] = [
   {
+    version: "0.6.0",
+    date: "2026-11-30",
+    summary: "Refazer só as questões que errei e modo estudo, que corrige cada objetiva na hora.",
+    changes: {
+      added: [
+        "Refazer só as que errei: depois de corrigir a prova, um botão abre uma nova tentativa só com as questões erradas, em branco ou com nota baixa. A numeração continua a da prova original. As discursivas ainda sem correção não entram. O resultado da prova anterior continua no histórico.",
+        "Modo estudo, escolhido antes de começar: cada objetiva mostra a resposta certa e a explicação assim que você marca, e a questão trava. Nas discursivas, um botão compara o que você escreveu com a resposta esperada. O histórico marca essas tentativas como estudo.",
+        "O histórico marca as tentativas de revisão e de estudo com etiquetas.",
+      ],
+      changed: [
+        "O cartão do banco na biblioteca mostra o último resultado da prova inteira, sem contar as revisões (que têm poucas questões e dariam um percentual enganoso).",
+      ],
+      internal: [
+        "A tentativa e o histórico ganharam campos opcionais (mode, only, review, study). Dados e backups antigos continuam válidos. Nova função subsetExam e testes unitários e de navegador do fluxo.",
+        "Corrigido 1px de rolagem horizontal em telas de 360 px (visto só no CI): o aviso ao lado de \"Refazer só as que errei\" não é mais espremido em telas estreitas: ele passa para a linha de baixo. Testes de navegador estabilizados.",
+      ],
+    },
+  },
+  {
     version: "0.5.9",
     date: "2026-11-29",
     summary: "O item Dados do menu só acende quando há motivo: backup pendente ou espaço quase cheio.",

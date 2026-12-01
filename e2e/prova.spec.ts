@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { answerAndFinish, catalog, expectNoA11yViolations, questionsOf } from "./helpers";
+import { answerAndFinish, catalog, findOverflowCulprits, expectNoA11yViolations, questionsOf } from "./helpers";
 
 const mat = catalog("matematica-8ano.json");
 const qs = questionsOf(mat);
@@ -13,7 +13,9 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
     const text = await page.locator("article").innerText();
     expect(text.replace(/R\$/g, "")).not.toContain("$");
     expect(text).toContain("R$ 80,00");
-    expect(await page.evaluate(() => document.fonts.check("16px KaTeX_Main"))).toBe(true);
+    // as fontes do KaTeX carregam sob demanda: espera terminarem antes de conferir
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(() => page.evaluate(() => document.fonts.check("16px KaTeX_Main"))).toBe(true);
     await expectNoA11yViolations(page);
   });
 
@@ -64,8 +66,13 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
     await page.goto(url);
     const top = page.locator(".scroll-top");
     await expect(top).toHaveAttribute("data-show", "false");
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await expect(top).toHaveAttribute("data-show", "true");
+    // repete a rolagem até o botão aparecer: em máquina lenta (CI) a página pode ainda estar montando
+    await expect
+      .poll(async () => {
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        return top.getAttribute("data-show");
+      })
+      .toBe("true");
     await top.click();
     await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
     await expect(top).toHaveAttribute("data-show", "false");
@@ -77,11 +84,34 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
     await page.goto(url);
     await answerAndFinish(page, qs, [0, 3]);
     await page.locator(".review-nav").getByRole("button", { name: /Revisar/ }).click();
+    await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(700);
     const n = (await page.locator(".review-nav").boundingBox())!;
     const t = (await page.locator(".scroll-top").boundingBox())!;
     expect(n.x + n.width).toBeLessThanOrEqual(t.x + 1);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    // se falhar, a mensagem lista, do mais largo para o mais estreito, o que chega perto da borda
+    // (ignora o miolo escondido do KaTeX e os desenhos SVG, que já são cortados)
+    // o aviso ao lado de "Refazer só as que errei" quebra de linha em vez de ser espremido (e vazar)
+    const hint = await page.getByTestId("redo-hint").boundingBox();
+    if (hint) expect(hint.width).toBeGreaterThan(150);
+    const overflow = await page.evaluate(() => {
+      const W = innerWidth;
+      const near: { s: string; r: number }[] = [];
+      document.querySelectorAll("body *").forEach((el) => {
+        if (el.closest(".katex-mathml, svg, .review-nav, .scroll-top")) return;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return;
+        if (r.right >= W - 0.6) {
+          const cls = (el.getAttribute("class") ?? "").slice(0, 45);
+          near.push({ s: `${el.tagName.toLowerCase()}.${cls} L=${r.left.toFixed(2)} R=${r.right.toFixed(2)} pos=${getComputedStyle(el).position}`, r: r.right });
+        }
+      });
+      near.sort((a, b) => b.r - a.r);
+      const de = document.documentElement;
+      return { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth, innerWidth: W, near: near.slice(0, 12).map((n) => n.s) };
+    });
+    const culprits = overflow.scrollWidth > overflow.innerWidth ? await findOverflowCulprits(page) : null;
+    expect(overflow.scrollWidth, JSON.stringify({ ...overflow, culprits })).toBeLessThanOrEqual(overflow.innerWidth);
     await ctx.close();
   });
 });

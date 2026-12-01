@@ -38,6 +38,8 @@ export function HistoryPanel({ exam }: { exam: Exam }) {
       max: result.max,
       percent: result.percent,
       final: result.final,
+      ...(a.only ? { review: true } : {}),
+      ...(a.mode === "study" ? { study: true } : {}),
     });
     setHistory(loadHistory(exam.id));
   }, [hydrated, finished, result, exam.id]);
@@ -76,6 +78,8 @@ export function HistoryPanel({ exam }: { exam: Exam }) {
                   {h.final
                     ? t("runner.historyFinal", { percent: h.percent })
                     : t("runner.historyPending")}
+                  {h.review && <span className="badge badge-plum ml-1.5">{t("runner.historyReview")}</span>}
+                  {h.study && <span className="badge badge-ai ml-1.5">{t("runner.historyStudy")}</span>}
                 </li>
               ))}
           </ol>

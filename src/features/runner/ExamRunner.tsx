@@ -4,6 +4,7 @@ import { CheckCheck, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { Exam } from "@/core/schema";
+import { subsetExam } from "@/core/review";
 import { allQuestions, countAnswered } from "@/core/score";
 import { findExample } from "@/exams";
 import { t } from "@/i18n";
@@ -20,6 +21,7 @@ import { PrintView, type PrintMode } from "./PrintView";
 import { ProgressBar } from "./ProgressBar";
 import { ReviewNav } from "./ReviewNav";
 import { ResultPanel } from "./ResultPanel";
+import { RunMode } from "./RunMode";
 import { storeFor, useRunner } from "./store";
 import { useAutosave } from "./useAutosave";
 
@@ -60,8 +62,13 @@ export function ExamRunner({ examId }: { examId: string }) {
   return <Runner exam={load.exam} />;
 }
 
-function Runner({ exam }: { exam: Exam }) {
+function Runner({ exam: fullExam }: { exam: Exam }) {
+  const exam = fullExam; // numeração e carregamento usam o banco inteiro
   const store = storeFor(exam.id);
+  // Revisão: a tentativa guarda os ids das questões a rever; `view` é o banco só com elas.
+  const only = useRunner(exam.id, (s) => s.attempt.only);
+  const view = useMemo(() => subsetExam(exam, only), [exam, only]);
+  const reviewing = only !== undefined && view !== exam;
   const locked = useRunner(exam.id, (s) => s.attempt.finished);
   const resumed = useRunner(exam.id, (s) => s.resumed);
   const confirm = useConfirm();
@@ -81,10 +88,10 @@ function Runner({ exam }: { exam: Exam }) {
     };
   }, [printMode]);
 
-  const questions = useMemo(() => allQuestions(exam), [exam]);
+  const questions = useMemo(() => allQuestions(view), [view]);
   const numberOf = useMemo(() => {
     const m = new Map<string, number>();
-    questions.forEach((q, i) => m.set(q.id, i + 1));
+    allQuestions(exam).forEach((q, i) => m.set(q.id, i + 1));
     return m;
   }, [questions]);
 
@@ -98,7 +105,7 @@ function Runner({ exam }: { exam: Exam }) {
 
   async function finish() {
     const { attempt } = store.getState();
-    const missing = questions.length - countAnswered(exam, attempt.answers);
+    const missing = questions.length - countAnswered(view, attempt.answers);
     if (missing > 0) {
       const ok = await confirm({
         title: t("modal.finishTitle"),
@@ -126,9 +133,9 @@ function Runner({ exam }: { exam: Exam }) {
 
   return (
     <>
-    {printMode && <PrintView exam={exam} mode={printMode} />}
+    {printMode && <PrintView exam={view} mode={printMode} />}
     <article className={`sheet sheet-cream ${printMode ? "print:hidden" : ""}`}>
-      <ProgressBar exam={exam} />
+      <ProgressBar exam={view} />
 
       <header className="mb-5 rounded border-2 border-ink px-4 py-4 sm:px-5">
         {exam.institution && (
@@ -153,13 +160,15 @@ function Runner({ exam }: { exam: Exam }) {
         </div>
       </header>
 
+      <RunMode examId={exam.id} reviewCount={reviewing ? questions.length : null} />
+
       {resumed && !locked && <p className="callout print:hidden">{t("runner.resumed")}</p>}
 
       <div className="callout print:hidden">
         <strong>{t("runner.guideTitle")}</strong> {t("runner.guide")}
       </div>
 
-      {exam.parts.map((part) => (
+      {view.parts.map((part) => (
         <div key={part.id}>
           <h2 className="part-title">{part.title}</h2>
           {part.questions.map((q) =>
@@ -172,8 +181,8 @@ function Runner({ exam }: { exam: Exam }) {
         </div>
       ))}
 
-      {locked && <ResultPanel exam={exam} />}
-      {locked && <ReviewNav exam={exam} />}
+      {locked && <ResultPanel exam={view} />}
+      {locked && <ReviewNav exam={view} />}
 
       <div className="mb-2 mt-7 flex flex-wrap justify-center gap-2.5 print:hidden">
         <button type="button" className="btn btn-primary" onClick={finish} disabled={locked}>
@@ -187,7 +196,7 @@ function Runner({ exam }: { exam: Exam }) {
         <PrintMenu finished={locked} onPick={setPrintMode} onPickCorrected={() => window.print()} />
       </div>
 
-      <HistoryPanel exam={exam} />
+      <HistoryPanel exam={view} />
     </article>
     </>
   );

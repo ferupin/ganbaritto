@@ -1,14 +1,36 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { RotateCcw } from "lucide-react";
+import { useEffect, useMemo, useRef } from "react";
+import { useConfirm } from "@/components/ui/ConfirmProvider";
+import { useToast } from "@/components/ui/ToastProvider";
 import type { Exam } from "@/core/schema";
+import { reviewTargets } from "@/core/score";
 import { t } from "@/i18n";
+import { storeFor, useRunner } from "./store";
 import { useResult } from "./useResult";
 
 /** Resultado da prova corrigida. A nota final só aparece sem discursivas pendentes. */
 export function ResultPanel({ exam }: { exam: Exam }) {
   const result = useResult(exam);
   const ref = useRef<HTMLDivElement>(null);
+  const answers = useRunner(exam.id, (s) => s.attempt.answers);
+  const grades = useRunner(exam.id, (s) => s.attempt.grades);
+  const targets = useMemo(() => reviewTargets(exam, answers, grades), [exam, answers, grades]);
+  const confirm = useConfirm();
+  const toast = useToast();
+
+  async function redo() {
+    const ok = await confirm({
+      title: t("modal.reviewTitle"),
+      body: t("modal.reviewBody", { n: targets.length }),
+      confirmLabel: t("modal.reviewConfirm"),
+    });
+    if (!ok) return;
+    storeFor(exam.id).getState().startReview(targets);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    toast("success", t("toast.reviewStarted"));
+  }
 
   // Ao aparecer, leva o resultado para o centro da tela (uma vez).
   useEffect(() => {
@@ -78,6 +100,21 @@ export function ResultPanel({ exam }: { exam: Exam }) {
             </>
           )}
         </div>
+      </div>
+      <div className="mt-4 border-t border-accent-line pt-3">
+        {targets.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <button type="button" className="btn btn-primary" onClick={redo} data-testid="redo-wrong">
+              <RotateCcw size={18} aria-hidden="true" />
+              {t("runner.reviewAgain", { n: targets.length })}
+            </button>
+            <span className="min-w-[12rem] flex-1 text-sm text-muted" data-testid="redo-hint">{t("runner.reviewAgainHint")}</span>
+          </div>
+        ) : (
+          <p className="text-sm font-bold">
+            {result.final ? t("runner.reviewAllRight") : t("runner.reviewWaiting")}
+          </p>
+        )}
       </div>
     </div>
   );

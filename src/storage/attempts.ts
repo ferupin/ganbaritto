@@ -19,10 +19,14 @@ export const AttemptSchema = z.object({
   finished: z.boolean().catch(false),
   finishedAt: z.string().optional(),
   updatedAt: z.string(),
+  /** "study" mostra a resposta logo depois de cada questão. Ausente = prova normal. */
+  mode: z.enum(["normal", "study"]).optional().catch(undefined),
+  /** Revisão: ids das únicas questões desta tentativa. Ausente = prova inteira. */
+  only: z.array(z.string()).optional().catch(undefined),
 });
 export type Attempt = z.output<typeof AttemptSchema>;
 
-export function newAttempt(): Attempt {
+export function newAttempt(extra: { mode?: "normal" | "study"; only?: string[] } = {}): Attempt {
   const now = new Date().toISOString();
   return {
     attemptId: now,
@@ -30,6 +34,8 @@ export function newAttempt(): Attempt {
     grades: {},
     finished: false,
     updatedAt: now,
+    ...(extra.mode === "study" ? { mode: "study" as const } : {}),
+    ...(extra.only && extra.only.length > 0 ? { only: extra.only } : {}),
   };
 }
 
@@ -57,6 +63,10 @@ export const HistoryEntrySchema = z.object({
   /** % geral; só definitivo se final === true. */
   percent: z.number(),
   final: z.boolean(),
+  /** Tentativa só com as questões a rever (não é comparável com a prova inteira). */
+  review: z.boolean().optional().catch(undefined),
+  /** Resolvida no modo estudo (viu as respostas durante a prova). */
+  study: z.boolean().optional().catch(undefined),
 });
 export type HistoryEntry = z.output<typeof HistoryEntrySchema>;
 
