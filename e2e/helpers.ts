@@ -28,7 +28,11 @@ export async function answerAndFinish(page: Page, qs: Q[], wrong: number[] = [])
   for (const [i, q] of qs.entries()) {
     if (q.type !== "multiple_choice") continue;
     const pick = wrong.includes(i) ? q.options!.find((o) => o.id !== q.answer)!.id : q.answer!;
-    await page.locator(`input[name="${q.id}"][value="${pick}"]`).check({ force: true });
+    // se a página ainda não terminou de carregar, o clique é ignorado: tenta de novo até marcar
+    const radio = page.locator(`input[name="${q.id}"][value="${pick}"]`);
+    await expect(async () => {
+      await radio.check({ force: true, timeout: 2000 });
+    }).toPass({ timeout: 10_000 });
   }
   await page.getByRole("button", { name: "Finalizar e corrigir" }).click();
   await page.getByTestId("result").waitFor();

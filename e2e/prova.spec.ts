@@ -107,6 +107,11 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
       const de = document.documentElement;
       return { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth, innerWidth: W, near: near.slice(0, 12).map((n) => n.s) };
     });
+    // a cópia escondida das fórmulas nunca pode ultrapassar a borda direita
+    const mathOut = await page.evaluate(() =>
+      Array.from(document.querySelectorAll(".katex-mathml")).filter((m) => m.getBoundingClientRect().right > innerWidth).length,
+    );
+    expect(mathOut).toBe(0);
     expect(overflow.scrollWidth, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.innerWidth);
     await ctx.close();
   });

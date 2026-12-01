@@ -17,6 +17,7 @@ Refazer só as questões que errei e modo estudo, que corrige cada objetiva na h
 
 **Por dentro**
 - A tentativa e o histórico ganharam campos opcionais (`mode`, `only`, `review`, `study`). Dados e backups antigos continuam válidos. Nova função `subsetExam` e testes unitários e de navegador do fluxo.
+- A cópia escondida das fórmulas (KaTeX MathML) agora é ancorada no início da fórmula, para nunca gerar 1px de rolagem horizontal em telas de 360 px (visto só no CI). Testes de navegador estabilizados.
 
 ## 0.5.9 (2026-11-29)
 
