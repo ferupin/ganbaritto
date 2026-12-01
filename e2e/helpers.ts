@@ -37,3 +37,36 @@ export async function answerAndFinish(page: Page, qs: Q[], wrong: number[] = [])
   await page.getByRole("button", { name: "Finalizar e corrigir" }).click();
   await page.getByTestId("result").waitFor();
 }
+
+/**
+ * Descobre quem causa rolagem horizontal: esconde cada elemento (um por vez) e anota
+ * os que fazem o scrollWidth voltar ao tamanho da tela. Só roda quando há excesso.
+ */
+export async function findOverflowCulprits(page: Page) {
+  return page.evaluate(() => {
+    const de = document.documentElement;
+    const W = de.clientWidth;
+    const base = de.scrollWidth;
+    if (base <= W) return { base, W, culprits: [] as string[] };
+    const culprits: string[] = [];
+    const describe = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      const chain: string[] = [];
+      for (let p: Element | null = el, i = 0; p && i < 4; p = p.parentElement, i++) {
+        chain.push(`${p.tagName.toLowerCase()}.${(p.getAttribute("class") ?? "").slice(0, 28)}`);
+      }
+      return `${chain.join(" < ")} | L=${r.left.toFixed(2)} R=${r.right.toFixed(2)} W=${r.width.toFixed(2)} pos=${cs.position} tr=${cs.transform === "none" ? "-" : "sim"} ov=${cs.overflowX}`;
+    };
+    for (const el of Array.from(document.body.querySelectorAll("*"))) {
+      const h = el as HTMLElement;
+      if (!h.style) continue;
+      const old = h.style.display;
+      h.style.display = "none";
+      const now = de.scrollWidth;
+      h.style.display = old;
+      if (now < base) culprits.push(`-${base - now}px ${describe(el)}`);
+    }
+    return { base, W, culprits: culprits.slice(0, 10) };
+  });
+}

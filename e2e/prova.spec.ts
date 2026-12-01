@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { answerAndFinish, catalog, expectNoA11yViolations, questionsOf } from "./helpers";
+import { answerAndFinish, catalog, findOverflowCulprits, expectNoA11yViolations, questionsOf } from "./helpers";
 
 const mat = catalog("matematica-8ano.json");
 const qs = questionsOf(mat);
@@ -112,7 +112,8 @@ test.describe("Prova com fórmulas, revisão e topo", () => {
       Array.from(document.querySelectorAll(".katex-mathml")).filter((m) => m.getBoundingClientRect().right > innerWidth).length,
     );
     expect(mathOut).toBe(0);
-    expect(overflow.scrollWidth, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.innerWidth);
+    const culprits = overflow.scrollWidth > overflow.innerWidth ? await findOverflowCulprits(page) : null;
+    expect(overflow.scrollWidth, JSON.stringify({ ...overflow, culprits })).toBeLessThanOrEqual(overflow.innerWidth);
     await ctx.close();
   });
 });
