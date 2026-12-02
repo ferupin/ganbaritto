@@ -9,6 +9,8 @@ import {
   type Attempt,
   type HistoryEntry,
 } from "./attempts";
+import type { ExamEdits } from "@/core/edits";
+import { EDITS_PREFIX, parseEdits } from "./edits";
 import { listKeys, P } from "./local";
 
 /**
@@ -25,9 +27,11 @@ export interface Snapshot {
   attempts: Record<string, Attempt>;
   history: Record<string, HistoryEntry[]>;
   creator: CreatorFields | null;
+  /** Questões alteradas pelo usuário, por banco (opcional nos backups antigos). */
+  edits: Record<string, ExamEdits>;
 }
 
-export const emptySnapshot = (): Snapshot => ({ library: [], attempts: {}, history: {}, creator: null });
+export const emptySnapshot = (): Snapshot => ({ library: [], attempts: {}, history: {}, creator: null, edits: {} });
 
 const KEY = {
   library: `${P}.library`,
@@ -47,6 +51,7 @@ export interface BackupFile {
   attempts: Record<string, Attempt>;
   history: Record<string, HistoryEntry[]>;
   creator: CreatorFields | null;
+  edits: Record<string, ExamEdits>;
 }
 
 export function buildBackup(s: Snapshot, now = new Date()): BackupFile {
@@ -68,6 +73,7 @@ const FileSchema = z.object({
   attempts: z.record(z.string(), z.unknown()).catch({}),
   history: z.record(z.string(), z.unknown()).catch({}),
   creator: z.unknown().nullish(),
+  edits: z.record(z.string(), z.unknown()).catch({}),
 });
 
 export type ParsedBackup =
@@ -111,6 +117,12 @@ export function parseBackup(text: string): ParsedBackup {
     if (ok.length < list.length) skipped.push(`Histórico de “${id}”: ${list.length - ok.length} registro(s) inválido(s).`);
     if (ok.length) snap.history[id] = ok;
   }
+  for (const [id, v] of Object.entries(f.data.edits)) {
+    const e = parseEdits(v);
+    const raw = v && typeof v === "object" ? Object.keys(v as object).length : 0;
+    if (Object.keys(e).length < raw) skipped.push(`Questões alteradas de “${id}”: ${raw - Object.keys(e).length} inválida(s).`);
+    if (Object.keys(e).length) snap.edits[id] = e;
+  }
   if (f.data.creator) {
     const c = CreatorSchema.safeParse(f.data.creator);
     if (c.success) snap.creator = c.data;
@@ -128,6 +140,8 @@ export interface MergeReport {
   attemptsAdded: number;
   attemptsUpdated: number;
   historyAdded: number;
+  /** Questões alteradas que entraram (as que já estavam alteradas aqui foram mantidas). */
+  editsAdded: number;
 }
 
 /**
@@ -138,7 +152,7 @@ export interface MergeReport {
  * - criador: o atual vale; o do backup só entra se não houver um.
  */
 export function mergeSnapshots(current: Snapshot, incoming: Snapshot): { snapshot: Snapshot; report: MergeReport } {
-  const report: MergeReport = { examsAdded: 0, examsKept: [], attemptsAdded: 0, attemptsUpdated: 0, historyAdded: 0 };
+  const report: MergeReport = { examsAdded: 0, examsKept: [], attemptsAdded: 0, attemptsUpdated: 0, historyAdded: 0, editsAdded: 0 };
   const library = [...current.library];
   for (const e of incoming.library) {
     const have = library.find((x) => x.id === e.id);
@@ -169,8 +183,18 @@ export function mergeSnapshots(current: Snapshot, incoming: Snapshot): { snapsho
     report.historyAdded += fresh.length;
     history[id] = [...mine, ...fresh].sort((a, b) => a.date.localeCompare(b.date)).slice(-HISTORY_LIMIT);
   }
+  const edits: Record<string, ExamEdits> = { ...current.edits };
+  for (const [id, incomingEdits] of Object.entries(incoming.edits)) {
+    const mine = { ...(edits[id] ?? {}) };
+    for (const [qid, e] of Object.entries(incomingEdits)) {
+      if (mine[qid]) continue; // o que está alterado aqui vale
+      mine[qid] = e;
+      report.editsAdded++;
+    }
+    edits[id] = mine;
+  }
   return {
-    snapshot: { library, attempts, history, creator: current.creator ?? incoming.creator },
+    snapshot: { library, attempts, history, creator: current.creator ?? incoming.creator, edits },
     report,
   };
 }
@@ -181,6 +205,7 @@ export function countSnapshot(s: Snapshot) {
     attempts: Object.keys(s.attempts).length,
     history: Object.values(s.history).reduce((n, l) => n + l.length, 0),
     creator: s.creator !== null,
+    edits: Object.values(s.edits).reduce((n, e) => n + Object.keys(e).length, 0),
   };
 }
 
@@ -207,6 +232,9 @@ export function readSnapshot(): Snapshot {
     if (k.startsWith(KEY.attemptPrefix)) {
       const r = AttemptSchema.safeParse(readJson(k));
       if (r.success) snap.attempts[k.slice(KEY.attemptPrefix.length)] = r.data;
+    } else if (k.startsWith(EDITS_PREFIX)) {
+      const e = parseEdits(readJson(k));
+      if (Object.keys(e).length) snap.edits[k.slice(EDITS_PREFIX.length)] = e;
     } else if (k.startsWith(KEY.historyPrefix)) {
       const list = readJson(k);
       const ok = (Array.isArray(list) ? list : []).flatMap((x) => {
@@ -227,12 +255,17 @@ function entriesOf(s: Snapshot): Map<string, string> {
   m.set(KEY.library, JSON.stringify(s.library));
   for (const [id, a] of Object.entries(s.attempts)) m.set(KEY.attemptPrefix + id, JSON.stringify(a));
   for (const [id, h] of Object.entries(s.history)) m.set(KEY.historyPrefix + id, JSON.stringify(h));
+  for (const [id, e] of Object.entries(s.edits)) if (Object.keys(e).length) m.set(EDITS_PREFIX + id, JSON.stringify(e));
   if (s.creator) m.set(KEY.creator, JSON.stringify(s.creator));
   return m;
 }
 
 const isDataKey = (k: string) =>
-  k === KEY.library || k === KEY.creator || k.startsWith(KEY.attemptPrefix) || k.startsWith(KEY.historyPrefix);
+  k === KEY.library ||
+  k === KEY.creator ||
+  k.startsWith(KEY.attemptPrefix) ||
+  k.startsWith(KEY.historyPrefix) ||
+  k.startsWith(EDITS_PREFIX);
 
 /**
  * Grava o snapshot. Com `replace`, apaga antes o que o app tinha. Se qualquer

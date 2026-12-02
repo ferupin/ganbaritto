@@ -12,7 +12,9 @@ import { useConfirm } from "@/components/ui/ConfirmProvider";
 import { useToast } from "@/components/ui/ToastProvider";
 import { loadAttempt, loadHistory } from "@/storage/attempts";
 import { loadMeta, saveMeta, shouldRemind, snoozedUntil } from "@/storage/backup";
+import { applyEdits } from "@/core/edits";
 import { downloadJson } from "@/storage/download";
+import { loadEdits } from "@/storage/edits";
 import { loadLibrary, removeFromLibrary } from "@/storage/library";
 import { ExamCard, type ExamStatus } from "./ExamCard";
 import { ExamplesPanel } from "./ExamplesPanel";
@@ -36,7 +38,8 @@ function readStatus(exams: Exam[]): Record<string, ExamStatus> {
   return st;
 }
 
-const downloadExam = (e: Exam) => downloadJson(`${e.id}.json`, e);
+// o arquivo baixado leva as questões como você as deixou (com as suas alterações)
+const downloadExam = (e: Exam) => downloadJson(`${e.id}.json`, applyEdits(e, loadEdits(e.id)));
 
 export function LibraryPage() {
   const [mine, setMine] = useState<Exam[]>([]);

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Exam } from "@/core/schema";
 import { subsetExam } from "@/core/review";
 import { allQuestions, countAnswered } from "@/core/score";
+import { originalOf as questionById } from "@/core/edits";
 import { findExample } from "@/exams";
 import { t } from "@/i18n";
 import { useConfirm } from "@/components/ui/ConfirmProvider";
@@ -13,7 +14,9 @@ import { useToast } from "@/components/ui/ToastProvider";
 import { loadAttempt } from "@/storage/attempts";
 import { loadLibrary } from "@/storage/library";
 import { storageAvailable } from "@/storage/local";
+import { useBankEdits, EditsProvider } from "./edits-context";
 import { HistoryPanel } from "./HistoryPanel";
+import { QuestionEditor } from "./QuestionEditor";
 import { McCard } from "./McCard";
 import { OpenCard } from "./OpenCard";
 import { PrintMenu } from "./PrintMenu";
@@ -59,11 +62,13 @@ export function ExamRunner({ examId }: { examId: string }) {
         </div>
       </div>
     );
-  return <Runner exam={load.exam} />;
+  return <Runner base={load.exam} />;
 }
 
-function Runner({ exam: fullExam }: { exam: Exam }) {
-  const exam = fullExam; // numeração e carregamento usam o banco inteiro
+function Runner({ base }: { base: Exam }) {
+  // Questões alteradas pelo usuário ficam numa camada por cima do banco original.
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const { exam, api } = useBankEdits(base, setEditingId);
   const store = storeFor(exam.id);
   // Revisão: a tentativa guarda os ids das questões a rever; `view` é o banco só com elas.
   const only = useRunner(exam.id, (s) => s.attempt.only);
@@ -101,7 +106,9 @@ function Runner({ exam: fullExam }: { exam: Exam }) {
     store
       .getState()
       .hydrate(a, countAnswered(exam, a.answers) > 0 || a.finished, storageAvailable());
-  }, [exam, store]);
+    // só quando muda de prova: editar uma questão não pode recarregar a tentativa
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [exam.id, store]);
 
   async function finish() {
     const { attempt } = store.getState();
@@ -131,8 +138,10 @@ function Runner({ exam: fullExam }: { exam: Exam }) {
     toast("info", t("toast.reset"));
   }
 
+  const editingQuestion = editingId ? (questionById(exam, editingId) ?? null) : null;
+
   return (
-    <>
+    <EditsProvider api={api}>
     {printMode && <PrintView exam={view} mode={printMode} />}
     <article className={`sheet sheet-cream ${printMode ? "print:hidden" : ""}`}>
       <ProgressBar exam={view} />
@@ -198,6 +207,12 @@ function Runner({ exam: fullExam }: { exam: Exam }) {
 
       <HistoryPanel exam={view} />
     </article>
-    </>
+    <QuestionEditor
+      question={editingQuestion}
+      number={editingId ? (numberOf.get(editingId) ?? 0) : 0}
+      onSave={api.save}
+      onClose={() => setEditingId(null)}
+    />
+    </EditsProvider>
   );
 }

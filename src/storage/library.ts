@@ -1,4 +1,5 @@
 import { validateExam, type Exam } from "@/core/schema";
+import { removeEdits } from "./edits";
 import { P, readRaw, writeRaw } from "./local";
 
 const KEY = `${P}.library`;
@@ -22,6 +23,7 @@ export function saveToLibrary(exam: Exam): boolean {
 }
 
 export function removeFromLibrary(examId: string): boolean {
+  removeEdits(examId); // as alterações de questões vão junto com o banco
   return writeRaw(
     KEY,
     loadLibrary().filter((e) => e.id !== examId),
