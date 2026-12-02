@@ -2,7 +2,8 @@
 
 import { Check, X } from "lucide-react";
 import { RichText } from "@/components/math/RichText";
-import { memo } from "react";
+import { memo, useMemo } from "react";
+import { DISPLAY_LETTERS, optionOrder } from "@/core/shuffle";
 import type { McQuestion } from "@/core/schema";
 import { t } from "@/i18n";
 import { QuestionHead } from "./QuestionHead";
@@ -29,6 +30,8 @@ export const McCard = memo(function McCard({
   const study = useRunner(examId, (s) => s.attempt.mode === "study");
   // Modo estudo: respondeu, já vê a correção e a questão trava (não dá para "ver e trocar").
   const locked = finished || (study && answer !== undefined);
+  const seed = useRunner(examId, (s) => s.attempt.shuffleSeed);
+  const options = useMemo(() => optionOrder(q, seed), [q, seed]);
   const setAnswer = storeFor(examId).getState().setAnswer;
 
   return (
@@ -54,7 +57,7 @@ export const McCard = memo(function McCard({
         </div>
       )}
       <div className="grid gap-2" role="radiogroup" aria-labelledby={`q-${q.id}`}>
-        {q.options.map((o) => {
+        {options.map((o, idx) => {
           const selected = answer === o.id;
           const isCorrect = locked && o.id === q.answer;
           const isWrong = locked && selected && o.id !== q.answer;
@@ -78,7 +81,7 @@ export const McCard = memo(function McCard({
                 onChange={() => setAnswer(q.id, o.id)}
               />
               <span className="option-letter" aria-hidden="true">
-                {o.id.toUpperCase()}
+                {DISPLAY_LETTERS[idx] ?? o.id.toUpperCase()}
               </span>
               <span className="min-w-0 flex-1"><RichText text={o.text} /></span>
               {isCorrect && (

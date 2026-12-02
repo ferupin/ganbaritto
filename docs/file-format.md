@@ -54,3 +54,6 @@ Não é um banco de questões: é o conteúdo do navegador. Estrutura (`backupVe
 }
 ```
 Itens inválidos são pulados na restauração e listados. Regras de mescla e desfazer: ADR 0006.
+
+## Embaralhar alternativas
+O app pode embaralhar a ordem em que as alternativas aparecem (opção do aluno, por tentativa). Os `id`s `a`–`d` e o `answer` não mudam; só a posição na tela, e as letras mostradas passam a ser A–D na ordem exibida. Por isso, **não cite letras** nas explicações nem nas alternativas ("alternativa C", "todas as anteriores", "A e B estão corretas"): a citação ficaria errada. Questões com esse tipo de texto não são embaralhadas (ficam na ordem do arquivo). A impressão sempre usa a ordem do arquivo.

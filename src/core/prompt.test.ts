@@ -47,6 +47,11 @@ describe("prompt", () => {
     expect(p).toContain("EXATAMENTE o mesmo nome");
     expect(JSON.stringify(buildSkeleton(f))).toContain('"topic"');
   });
+  it("o pedido proíbe citar letras nas explicações (a ordem pode ser embaralhada)", () => {
+    const p = buildPrompt(f);
+    expect(p).toContain("NUNCA cite letras");
+    expect(p).toContain("embaralhar");
+  });
   it("pedido de imagens traz o fluxo e as regras", () => {
     const p = buildPrompt(f);
     expect(p).toContain("Pronto, pode enviar as imagens.");

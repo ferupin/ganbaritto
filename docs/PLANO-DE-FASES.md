@@ -10,8 +10,8 @@ Este é o documento que usamos para **lembrar e agir**: cada fase tem entrega, c
 - Marque `[x]` quando uma etapa for entregue e registre o ponto de retomada no fim do arquivo.
 
 ## Estado
-- Publicada no repositório: **0.6.0**
-- Em andamento: **0.6.1** (Fase C, relatório por assunto)
+- Publicada no repositório: **0.6.1**
+- Em andamento: **0.6.2** (fecha a Fase C: embaralhar e cronômetro)
 
 ---
 
@@ -41,7 +41,7 @@ Este é o documento que usamos para **lembrar e agir**: cada fase tem entrega, c
 ## Fase C, 0.6.1: Onde estudar agora
 - [x] Campo opcional `topic` por questão (compatível: bancos sem ele continuam válidos; `docs/file-format.md` e o pedido à IA atualizados). Sem `topic`, vale o título da parte.
 - [x] Relatório por assunto: pontos por assunto na prova corrigida e somados nas provas inteiras anteriores, com "Comece por aqui" (feito na 0.6.1).
-- [ ] Cronômetro opcional e alternativas embaralhadas por tentativa (ids não mudam). **Adiado para a 0.6.2.**
+- [x] Cronômetro opcional e alternativas embaralhadas por tentativa (ids não mudam). Entregue na 0.6.2.
 
 **Decisão tomada:** o `topic` é pedido à IA em toda questão (opcional no arquivo).
 
@@ -83,4 +83,4 @@ Itens que dependem de você ou de verificação real:
 ---
 
 ## Ponto de retomada
-Última versão publicada: 0.6.0. A 0.6.1 (Fase C: `topic` e relatório por assunto, mais ajustes de visual) está pronta para validar. Próximo passo: 0.6.2 (cronômetro e alternativas embaralhadas), depois Fase D.
+Última versão publicada: 0.6.1. A 0.6.2 (embaralhar alternativas e cronômetro) está pronta para validar, e fecha a Fase C. Próximo passo: Fase D (0.7.0), que pede uma decisão sua (editar cria nova versão do mesmo id?).

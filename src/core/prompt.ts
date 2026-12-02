@@ -263,8 +263,9 @@ export function buildPrompt(f: CreatorFields): string {
       '8. Tabelas ou dados: use o campo "table" ({ "headers": [...], "rows": [[...]] }).',
       '9. Toda questão objetiva precisa de "explanation" (explicação comentada, em linguagem simples).',
       '10. Preencha "topic" em TODA questão: o assunto em 2 a 4 palavras (ex.: "Frações", "Brasil Colônia"). Reuse EXATAMENTE o mesmo nome nas questões do mesmo assunto (mesma grafia e mesmas maiúsculas) e use entre 4 e 10 assuntos no banco todo; é com isso que o app mostra onde o aluno deve estudar mais.',
+      '11. Nas explicações e nas alternativas, NUNCA cite letras (nada de "alternativa C", "letra B", "todas as anteriores" ou "A e B estão corretas"): o app pode embaralhar a ordem das alternativas, e a citação ficaria errada. Explique pelo conteúdo.',
       open > 0
-        ? '11. Discursivas: inclua "expectedAnswer" (modelo de resposta), "keyConcepts", "criteria" (a correção NÃO é por palavra-chave) e "maxPoints" 3 (rubrica de 0 a 3).'
+        ? '12. Discursivas: inclua "expectedAnswer" (modelo de resposta), "keyConcepts", "criteria" (a correção NÃO é por palavra-chave) e "maxPoints" 3 (rubrica de 0 a 3).'
         : "",
     ]
       .filter(Boolean)

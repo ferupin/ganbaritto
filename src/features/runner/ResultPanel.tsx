@@ -8,6 +8,7 @@ import type { Exam } from "@/core/schema";
 import { reviewTargets } from "@/core/score";
 import { t } from "@/i18n";
 import { storeFor, useRunner } from "./store";
+import { formatDuration } from "@/core/time";
 import { TopicReport } from "./TopicReport";
 import { useResult } from "./useResult";
 
@@ -17,6 +18,7 @@ export function ResultPanel({ exam }: { exam: Exam }) {
   const ref = useRef<HTMLDivElement>(null);
   const answers = useRunner(exam.id, (s) => s.attempt.answers);
   const grades = useRunner(exam.id, (s) => s.attempt.grades);
+  const seconds = useRunner(exam.id, (s) => (s.attempt.timer ? s.attempt.elapsedSec : undefined));
   const targets = useMemo(() => reviewTargets(exam, answers, grades), [exam, answers, grades]);
   const confirm = useConfirm();
   const toast = useToast();
@@ -56,6 +58,11 @@ export function ResultPanel({ exam }: { exam: Exam }) {
           percent: result.objectivePercent,
         })}
       </div>
+      {seconds ? (
+        <p className="mt-1 text-sm text-muted" data-testid="result-time">
+          {t("runner.resultTime", { time: formatDuration(seconds) })}
+        </p>
+      ) : null}
       {result.objective.unanswered > 0 && (
         <p className="mt-2">{t("runner.unansweredNote", { n: result.objective.unanswered })}</p>
       )}

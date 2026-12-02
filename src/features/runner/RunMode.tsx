@@ -12,6 +12,8 @@ import { storeFor, useRunner } from "./store";
  */
 export function RunMode({ examId, reviewCount }: { examId: string; reviewCount: number | null }) {
   const mode = useRunner(examId, (s) => s.attempt.mode ?? "normal");
+  const shuffled = useRunner(examId, (s) => s.attempt.shuffleSeed !== undefined);
+  const timed = useRunner(examId, (s) => s.attempt.timer === true);
   const started = useRunner(examId, (s) => Object.keys(s.attempt.answers).length > 0 || s.attempt.finished);
 
   if (reviewCount !== null)
@@ -28,6 +30,8 @@ export function RunMode({ examId, reviewCount }: { examId: string; reviewCount: 
         <span className={`badge ${mode === "study" ? "badge-ai" : "badge-muted"}`} data-testid="mode-badge">
           {mode === "study" ? t("runner.modeStudy") : t("runner.modeNormal")}
         </span>
+        {shuffled && <span className="badge badge-muted" data-testid="shuffle-badge">{t("runner.badgeShuffle")}</span>}
+        {timed && <span className="badge badge-muted" data-testid="timer-badge">{t("runner.badgeTimer")}</span>}
         <span>{t("runner.modeLocked")}</span>
       </p>
     );
@@ -51,6 +55,32 @@ export function RunMode({ examId, reviewCount }: { examId: string; reviewCount: 
       <p className="mt-2 text-[13px] text-muted">
         {mode === "study" ? t("runner.modeStudyHint") : t("runner.modeNormalHint")}
       </p>
+      <div className="mt-3 grid gap-2.5 border-t border-line pt-3">
+        <label className="flex cursor-pointer items-start gap-2.5">
+          <input
+            type="checkbox"
+            className="mt-0.5 size-[22px] flex-none accent-accent"
+            checked={shuffled}
+            onChange={(e) => storeFor(examId).getState().setOption("shuffle", e.target.checked)}
+          />
+          <span>
+            <span className="font-bold">{t("runner.optShuffle")}</span>
+            <span className="block text-[13px] text-muted">{t("runner.optShuffleHint")}</span>
+          </span>
+        </label>
+        <label className="flex cursor-pointer items-start gap-2.5">
+          <input
+            type="checkbox"
+            className="mt-0.5 size-[22px] flex-none accent-accent"
+            checked={timed}
+            onChange={(e) => storeFor(examId).getState().setOption("timer", e.target.checked)}
+          />
+          <span>
+            <span className="font-bold">{t("runner.optTimer")}</span>
+            <span className="block text-[13px] text-muted">{t("runner.optTimerHint")}</span>
+          </span>
+        </label>
+      </div>
     </fieldset>
   );
 }

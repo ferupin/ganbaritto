@@ -35,7 +35,7 @@ export const templateExam = {
             { id: "d", text: "Alternativa plausível, mas incorreta." },
           ],
           answer: "b",
-          explanation: "Por que a alternativa B está correta, em linguagem simples.",
+          explanation: "Por que a resposta certa está correta, em linguagem simples, sem citar letras.",
           points: 1,
         },
         {

@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import type { Exam } from "@/core/schema";
 import { allQuestions, countAnswered } from "@/core/score";
 import { t } from "@/i18n";
+import { RunTimer } from "./RunTimer";
 import { useRunner } from "./store";
 
 /** Barra fixa no topo da folha: progresso e estado do salvamento. Lê só as respostas e o status. */
@@ -30,6 +31,7 @@ export function ProgressBar({ exam }: { exam: Exam }) {
         <span>
           {t("runner.progress", { answered, total })}
         </span>
+        <RunTimer examId={exam.id} />
         <span className={`inline-flex items-center gap-1.5 ${status.cls}`} aria-live="polite">
           <status.Icon size={15} aria-hidden="true" />
           {status.text}

@@ -115,3 +115,6 @@ Encorajadora, direta, em português. Sem gírias. Exemplos: "Cada tentativa cont
 
 ## Relatório por assunto
 `TopicReport` (dentro do resultado): um cartão por assunto com percentual, pontos e barra. A etiqueta "Comece por aqui" (`badge-warm`) marca até 2 assuntos abaixo de 80% (`WEAK_BELOW` em `src/core/topics.ts`). A barra é só reforço visual (`role="img"` com rótulo); toda a informação também está em texto.
+
+## Opções antes de começar a prova
+`RunMode` junta o modo (Prova normal / Modo estudo) e duas caixas: "Embaralhar as alternativas" e "Mostrar cronômetro" (`accent-accent`, alvo de 22px). Tudo trava na primeira resposta e vira etiquetas (`badge-muted`). O cronômetro (`RunTimer`) mora na barra de progresso: ícone, `mm:ss` em algarismos tabulares e botão redondo de pausa; leitores de tela não ouvem cada segundo (só o rótulo "Tempo de prova").
