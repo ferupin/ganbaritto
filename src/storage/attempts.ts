@@ -21,6 +21,12 @@ export const AttemptSchema = z.object({
   updatedAt: z.string(),
   /** "study" mostra a resposta logo depois de cada questão. Ausente = prova normal. */
   mode: z.enum(["normal", "study"]).optional().catch(undefined),
+  /** Alternativas embaralhadas: semente da ordem (a mesma ao retomar). Ausente = ordem do arquivo. */
+  shuffleSeed: z.number().int().optional().catch(undefined),
+  /** Cronômetro ligado nesta tentativa (só mede, sem limite). */
+  timer: z.boolean().optional().catch(undefined),
+  /** Segundos de prova já contados (aba visível, sem pausas). */
+  elapsedSec: z.number().int().nonnegative().optional().catch(undefined),
   /** Revisão: ids das únicas questões desta tentativa. Ausente = prova inteira. */
   only: z.array(z.string()).optional().catch(undefined),
 });
@@ -67,6 +73,8 @@ export const HistoryEntrySchema = z.object({
   review: z.boolean().optional().catch(undefined),
   /** Resolvida no modo estudo (viu as respostas durante a prova). */
   study: z.boolean().optional().catch(undefined),
+  /** Tempo da tentativa em segundos (só com cronômetro ligado). */
+  seconds: z.number().optional().catch(undefined),
   /** Pontos por assunto, para o relatório "nas últimas tentativas". */
   topics: z
     .array(z.object({ topic: z.string(), earned: z.number(), max: z.number() }))

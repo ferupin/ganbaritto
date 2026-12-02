@@ -89,3 +89,31 @@ describe("histórico: pontos por assunto", () => {
     if (bad.success) expect(bad.data.topics).toBeUndefined();
   });
 });
+
+describe("tentativa: embaralhar e cronômetro", () => {
+  it("tentativa antiga, sem os campos novos, continua válida", () => {
+    const r = AttemptSchema.safeParse({ attemptId: "a", answers: {}, grades: {}, finished: false, updatedAt: "x" });
+    expect(r.success).toBe(true);
+    if (r.success) {
+      expect(r.data.shuffleSeed).toBeUndefined();
+      expect(r.data.timer).toBeUndefined();
+      expect(r.data.elapsedSec).toBeUndefined();
+    }
+  });
+  it("valores estragados viram ausentes, sem derrubar a tentativa", () => {
+    const r = AttemptSchema.parse({
+      attemptId: "a", answers: {}, grades: {}, finished: false, updatedAt: "x",
+      shuffleSeed: "x", timer: "sim", elapsedSec: -5,
+    });
+    expect(r.shuffleSeed).toBeUndefined();
+    expect(r.timer).toBeUndefined();
+    expect(r.elapsedSec).toBeUndefined();
+  });
+  it("guarda semente, cronômetro e tempo", () => {
+    const r = AttemptSchema.parse({
+      attemptId: "a", answers: {}, grades: {}, finished: false, updatedAt: "x",
+      shuffleSeed: 42, timer: true, elapsedSec: 90,
+    });
+    expect(r).toMatchObject({ shuffleSeed: 42, timer: true, elapsedSec: 90 });
+  });
+});

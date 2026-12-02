@@ -3,6 +3,7 @@
 import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Exam } from "@/core/schema";
+import { formatDuration } from "@/core/time";
 import { topicStats, toScores } from "@/core/topics";
 import { t } from "@/i18n";
 import { useToast } from "@/components/ui/ToastProvider";
@@ -40,6 +41,7 @@ export function HistoryPanel({ exam }: { exam: Exam }) {
       percent: result.percent,
       final: result.final,
       topics: toScores(topicStats(exam, a.answers, a.grades)),
+      ...(a.timer && a.elapsedSec ? { seconds: a.elapsedSec } : {}),
       ...(a.only ? { review: true } : {}),
       ...(a.mode === "study" ? { study: true } : {}),
     });
@@ -80,6 +82,7 @@ export function HistoryPanel({ exam }: { exam: Exam }) {
                   {h.final
                     ? t("runner.historyFinal", { percent: h.percent })
                     : t("runner.historyPending")}
+                  {h.seconds ? <> · {formatDuration(h.seconds)}</> : null}
                   {h.review && <span className="badge badge-plum ml-1.5">{t("runner.historyReview")}</span>}
                   {h.study && <span className="badge badge-ai ml-1.5">{t("runner.historyStudy")}</span>}
                 </li>

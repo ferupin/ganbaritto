@@ -3,6 +3,24 @@
 Também aparece no app, em `/versoes`. A fonte dos dados é `src/changelog/entries.ts`; um teste confere que as duas listas batem.
 Versões seguem o padrão X.Y.Z: função nova aumenta o Y, correção aumenta o Z, quebra de compatibilidade aumenta o X.
 
+## 0.6.2 (2026-12-01)
+
+Alternativas embaralhadas e cronômetro opcional, escolhidos antes de começar a prova.
+
+**Novidades**
+- **Embaralhar as alternativas:** a ordem muda a cada tentativa, para o aluno fixar a resposta e não a posição. Na tela as letras são sempre A, B, C, D na ordem em que aparecem; por baixo, os ids e o gabarito do banco não mudam. A ordem fica guardada na tentativa: recarregar ou retomar não troca nada. Questões que citam letras ("alternativa C", "todas as anteriores", "A e B estão corretas") ficam na ordem original, porque a citação ficaria errada.
+- **Cronômetro opcional:** só mede o tempo, sem limite e sem alarme. Conta enquanto a aba está visível, tem botão de pausa e o tempo aparece no resultado e no histórico ("Tempo de prova: 12 min 30 s").
+- As duas opções, e o modo estudo, travam depois da primeira resposta e aparecem como etiquetas.
+
+**Mudanças**
+- O pedido à IA agora manda nunca citar letras nas explicações e nas alternativas (a ordem pode ser embaralhada). O modelo de arquivo deixou de usar "alternativa B" no exemplo de explicação.
+- A impressão continua sempre na ordem do banco, com as letras do arquivo.
+
+**Por dentro**
+- A tentativa ganhou `shuffleSeed`, `timer` e `elapsedSec`, e o histórico ganhou `seconds` (todos opcionais; dados e backups antigos continuam válidos). Novos `src/core/shuffle.ts` e `src/core/time.ts`.
+- O tique do cronômetro mexe só em um relógio do store (a prova não é redesenhada a cada segundo) e grava na tentativa a cada 10 s, ao pausar, ao ocultar a aba e ao finalizar.
+- Testes unitários e de navegador novos (ordem estável, gabarito intacto, pausa, tempo no histórico, 360 px).
+
 ## 0.6.1 (2026-12-01)
 
 Relatório por assunto: mostra onde o aluno foi bem e por onde começar a estudar. Ajustes de visual no rodapé, na barra de revisão e no botão de topo.
