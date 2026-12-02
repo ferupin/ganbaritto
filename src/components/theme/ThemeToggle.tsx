@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { t } from "@/i18n";
 
-const BAR = { light: "#ebe3d1", dark: "#15171b" } as const;
+const BAR = { light: "#f4ebdd", dark: "#172330" } as const;
 
 /** Interruptor claro/escuro. Também acerta a cor da barra do navegador no celular. */
 export function ThemeToggle() {

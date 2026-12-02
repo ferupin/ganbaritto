@@ -6,6 +6,7 @@ import { memo, useMemo } from "react";
 import { DISPLAY_LETTERS, optionOrder } from "@/core/shuffle";
 import type { McQuestion } from "@/core/schema";
 import { t } from "@/i18n";
+import { EditControls } from "./EditControls";
 import { QuestionHead } from "./QuestionHead";
 import { QuestionTable } from "./QuestionTable";
 import { storeFor, useRunner } from "./store";
@@ -112,6 +113,7 @@ export const McCard = memo(function McCard({
           <RichText text={q.explanation} />
         </div>
       )}
+      <EditControls id={q.id} />
     </section>
   );
 });

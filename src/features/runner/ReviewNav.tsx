@@ -61,11 +61,11 @@ export function ReviewNav({ exam }: { exam: Exam }) {
 
   return (
     <div
-      className="review-nav on-dark"
+      className="review-nav"
       role="group"
       aria-label={t("review.label")}
     >
-      <ListChecks size={18} className="hidden flex-none text-warm sm:block" aria-hidden="true" />
+      <ListChecks size={18} className="hidden flex-none text-accent-text sm:block" aria-hidden="true" />
       {index < 0 ? (
         <button type="button" className="btn btn-primary btn-sm flex-1 sm:flex-none" onClick={() => go(0)}>
           {t("review.start", { total: targets.length })}

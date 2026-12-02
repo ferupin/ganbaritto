@@ -5,6 +5,7 @@ import { RichText } from "@/components/math/RichText";
 import type { OpenQuestion } from "@/core/schema";
 import { isAnswered } from "@/core/score";
 import { t } from "@/i18n";
+import { EditControls } from "./EditControls";
 import { QuestionHead } from "./QuestionHead";
 import { QuestionTable } from "./QuestionTable";
 import { storeFor, useRunner } from "./store";
@@ -148,6 +149,7 @@ export const OpenCard = memo(function OpenCard({
           )}
         </>
       )}
+      <EditControls id={q.id} />
     </section>
   );
 });

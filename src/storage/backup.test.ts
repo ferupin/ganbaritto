@@ -59,6 +59,7 @@ function sample(): Snapshot {
     attempts: { [exam.id]: attempt("2026-11-01T10:00:00.000Z") },
     history: { [exam.id]: [entry("t1", "2026-11-01")] },
     creator: { ...defaultFields, subject: "História" },
+    edits: {},
   };
 }
 
@@ -68,7 +69,7 @@ describe("ida e volta", () => {
   it("grava, lê, exporta e importa sem perder nada", () => {
     expect(applySnapshot(sample(), "replace")).toBe(true);
     const back = readSnapshot();
-    expect(countSnapshot(back)).toEqual({ exams: 1, attempts: 1, history: 1, creator: true });
+    expect(countSnapshot(back)).toEqual({ exams: 1, attempts: 1, history: 1, creator: true, edits: 0 });
     const file = JSON.stringify(buildBackup(back));
     install(); // navegador novo e vazio
     const p = parseBackup(file);
@@ -207,5 +208,49 @@ describe("dataAttention (destaque de Dados no menu)", () => {
   });
   it("o 'Depois' da Biblioteca não apaga o destaque do menu", () => {
     expect(dataAttention({ remindAfter: "2026-12-30T00:00:00.000Z" }, true, 100, now)).toBe("backup");
+  });
+});
+
+
+describe("questões alteradas no backup", () => {
+  const q = exam.parts[0].questions[0];
+  const edited = { ...q, prompt: "Enunciado corrigido pelo usuário" } as typeof q;
+  const edit = { current: edited, previous: [], editedAt: "2026-12-02T10:00:00.000Z" };
+
+  it("vai e volta com o backup, e entra na contagem", () => {
+    const snap: Snapshot = { ...emptySnapshot(), library: [exam], edits: { [exam.id]: { [q.id]: edit } } };
+    expect(applySnapshot(snap, "replace")).toBe(true);
+    const back = readSnapshot();
+    expect(back.edits[exam.id][q.id].current.prompt).toBe("Enunciado corrigido pelo usuário");
+    expect(countSnapshot(back).edits).toBe(1);
+    const p = parseBackup(JSON.stringify(buildBackup(back)));
+    expect(p.ok && p.snapshot.edits[exam.id][q.id].current.prompt).toBe("Enunciado corrigido pelo usuário");
+  });
+  it("backup antigo, sem o campo, continua valendo", () => {
+    const old = JSON.stringify({ app: "examgen", backupVersion: 1, library: [], attempts: {}, history: {}, creator: null });
+    const p = parseBackup(old);
+    expect(p.ok && p.snapshot.edits).toEqual({});
+  });
+  it("alteração inválida é pulada e avisada", () => {
+    const file = JSON.stringify({
+      app: "examgen", backupVersion: 1, library: [], attempts: {}, history: {}, creator: null,
+      edits: { [exam.id]: { [q.id]: { current: { type: "multiple_choice", id: q.id } }, ok: edit } },
+    });
+    const p = parseBackup(file);
+    expect(p.ok && p.skipped.some((x) => x.includes("inválida"))).toBe(true);
+  });
+  it("mescla: o que já está alterado aqui vale; o novo entra", () => {
+    const mine = { ...emptySnapshot(), edits: { [exam.id]: { [q.id]: edit } } };
+    const other = { ...edit, current: { ...edited, prompt: "outra versão" } as typeof q };
+    const theirs = { ...emptySnapshot(), edits: { [exam.id]: { [q.id]: other, novo: { ...edit, current: { ...edited, id: "novo" } as typeof q } } } };
+    const { snapshot, report } = mergeSnapshots(mine, theirs);
+    expect((snapshot.edits[exam.id][q.id].current as typeof q).prompt).toBe("Enunciado corrigido pelo usuário");
+    expect(snapshot.edits[exam.id].novo).toBeDefined();
+    expect(report.editsAdded).toBe(1);
+  });
+  it("substituir apaga as alterações que o navegador tinha", () => {
+    applySnapshot({ ...emptySnapshot(), library: [exam], edits: { [exam.id]: { [q.id]: edit } } }, "replace");
+    applySnapshot({ ...emptySnapshot(), library: [exam] }, "replace");
+    expect(readSnapshot().edits).toEqual({});
   });
 });

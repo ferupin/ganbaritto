@@ -23,6 +23,29 @@ export const kindOrder: ChangeKind[] = ["added", "changed", "fixed", "data", "in
 
 export const entries: ChangelogEntry[] = [
   {
+    version: "0.7.0",
+    date: "2026-12-02",
+    summary: "Editar uma questão no próprio app, sem refazer o banco. E o tema escuro passa a ser o padrão.",
+    changes: {
+      added: [
+        "Editar questão: cada questão tem o botão \"Editar questão\". Dá para corrigir o enunciado, o texto de apoio, as afirmativas, o texto de cada alternativa, a resposta certa (o gabarito), a explicação, o assunto e o título; nas discursivas, a resposta esperada, os conceitos e os critérios. O que você salvar passa pelas mesmas regras de um banco importado e, se algo estiver errado, o app explica antes de salvar.",
+        "Alterada por você: a questão editada ganha um aviso, com Desfazer última alteração (guarda até 10 versões) e Voltar ao original (pede confirmação). O banco original nunca é mexido: a alteração fica numa camada por cima, com o mesmo id da questão.",
+        "As alterações entram no backup (restaurar e mesclar), somem junto com o banco quando você o remove da biblioteca, e o arquivo baixado de um banco já sai com as suas correções.",
+      ],
+      changed: [
+        "Tema escuro como padrão: quem nunca abriu o app começa no escuro. Quem já escolheu um tema mantém a escolha.",
+        "A barra flutuante da revisão (depois de corrigir) agora tem o mesmo visual do flutuante do \"Criar\": kraft creme, filete coral no topo e sombra suave.",
+        "O botão de voltar ao topo tem o miolo creme no tema escuro (igual à folha) e laranja no claro.",
+      ],
+      internal: [
+        "Novos src/core/edits.ts (aplicar, registrar, desfazer, conferir) e src/storage/edits.ts (examgen.v1.edits.<id>). O backup ganhou o campo opcional edits, sem mudar a versão do formato: backups antigos continuam válidos.",
+        "O resultado na tela usa o gabarito atual; o histórico de tentativas antigas não é recalculado (cada registro guarda o resultado da época).",
+        "Editar não recarrega a tentativa em andamento (a carga da prova passou a depender só do id do banco).",
+        "ADR 0011 (tema escuro padrão) e ADR 0012 (edição por camada). Testes unitários e de navegador novos.",
+      ],
+    },
+  },
+  {
     version: "0.6.2",
     date: "2026-12-01",
     summary: "Alternativas embaralhadas e cronômetro opcional, escolhidos antes de começar a prova.",

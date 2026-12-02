@@ -455,13 +455,12 @@
   }
 
   /* Revisão pós-correção e voltar ao topo */
-  /* Barra flutuante da revisão: mesmo princípio da barra de ações. Fundo um degrau mais claro
-     que a mesa (no escuro não se funde com ela), filete coral no topo e um fio de luz ao redor. */
+  /* Barra flutuante da revisão: o mesmo flutuante da barra de ações do "Criar" (kraft creme com
+     filete coral no topo e sombra suave de quem flutua), nos dois temas. Fica dentro da folha
+     creme, então herda as cores dela. */
   .review-nav {
-    @apply fixed bottom-4 left-4 right-20 z-20 flex items-center gap-2 rounded-2xl border border-line-strong border-t-[3px] border-t-accent bg-paper-2 px-3 py-2 text-ink print:hidden sm:left-1/2 sm:right-auto sm:-translate-x-1/2;
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent),
-      0 10px 26px -10px rgb(0 0 0 / 0.45);
+    @apply fixed bottom-4 left-4 right-20 z-20 flex items-center justify-center gap-2.5 rounded-xl border border-line-strong border-t-[3px] border-t-accent bg-paper-2 px-3 py-3 text-ink print:hidden sm:left-1/2 sm:right-auto sm:-translate-x-1/2;
+    box-shadow: 0 10px 26px -10px rgb(20 30 45 / 0.35), 0 2px 6px -2px rgb(20 30 45 / 0.18);
   }
   /* Destaque amigável: um brilho suave que entra rápido e se dissolve devagar. */
   .question[data-flash="on"] {
@@ -470,22 +469,24 @@
   .question:focus {
     outline: none;
   }
-  /* Botão de topo: fora da folha e colado a ela (no canto de baixo, ao lado da folha), com cor
-     própria que contrasta com a mesa nos dois temas. Em telas estreitas, sem espaço fora da
-     folha, fica no canto da tela. */
+  /* Botão de topo: fora da folha e colado a ela (no canto de baixo, ao lado da folha). No escuro
+     o miolo é creme, igual à folha; no claro, laranja (coral) com contorno azul-marinho, para
+     contrastar com a mesa clara. Em telas estreitas, sem espaço fora da folha, fica no canto. */
   .scroll-top {
-    @apply fixed bottom-4 z-20 grid size-12 place-items-center rounded-full border-2 border-accent shadow-sheet transition-[opacity,translate,background-color,color] duration-200 print:hidden;
+    @apply fixed bottom-4 z-20 grid size-12 place-items-center rounded-full border-2 shadow-sheet transition-[opacity,translate,background-color,color] duration-200 print:hidden;
     right: max(1rem, calc(50% - 502px));
+    background-color: var(--accent);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .scroll-top:hover {
     background-color: var(--ink);
     color: var(--desk);
   }
-  .scroll-top:hover {
-    background-color: var(--accent);
-    color: var(--accent-ink);
-  }
   :root[data-theme="dark"] .scroll-top {
-    background-color: var(--line-strong);
-    color: var(--desk);
+    background-color: #f3ead6;
+    border-color: var(--accent);
+    color: #263b50;
   }
   :root[data-theme="dark"] .scroll-top:hover {
     background-color: var(--accent);
@@ -589,6 +590,12 @@
 /* ------------------------------------------------------------ modal */
 dialog.modal {
   @apply m-auto w-[min(92vw,30rem)] rounded-2xl border border-line-strong bg-paper p-0 text-ink shadow-sheet;
+}
+/* Editor de questão: mais largo e com rolagem própria quando o conteúdo é alto. */
+dialog.modal.modal-wide {
+  @apply w-[min(94vw,46rem)];
+  max-height: 92dvh;
+  overflow-y: auto;
 }
 dialog.modal::backdrop {
   background: rgb(0 0 0 / 0.45);

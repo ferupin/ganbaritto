@@ -10,8 +10,8 @@ Este é o documento que usamos para **lembrar e agir**: cada fase tem entrega, c
 - Marque `[x]` quando uma etapa for entregue e registre o ponto de retomada no fim do arquivo.
 
 ## Estado
-- Publicada no repositório: **0.6.1**
-- Em andamento: **0.6.2** (fecha a Fase C: embaralhar e cronômetro)
+- Publicada no repositório: **0.6.2**
+- Em andamento: **0.7.0** (Fase D: editar questões; tema escuro padrão)
 
 ---
 
@@ -46,11 +46,11 @@ Este é o documento que usamos para **lembrar e agir**: cada fase tem entrega, c
 **Decisão tomada:** o `topic` é pedido à IA em toda questão (opcional no arquivo).
 
 ## Fase D, 0.7.0: Corrigir o que a IA errou, sem sair do app
-- [ ] Editar o gabarito e o texto de uma questão no próprio app, com aviso "alterado por você" e opção de desfazer.
-- [ ] Revisão do pedido à IA com base nos erros mais comuns do importador (as mensagens de erro mostram o que a IA mais erra).
+- [x] Editar o gabarito e o texto de uma questão no próprio app, com aviso "alterada por você" e opção de desfazer (0.7.0, ADR 0012: camada por cima do banco, até 10 versões anteriores).
+- [ ] Revisão do pedido à IA com base nos erros mais comuns do importador (as mensagens de erro mostram o que a IA mais erra). **Adiada**: precisa de erros reais coletados de uso; já entraram as regras do `topic` e de não citar letras.
 
 **Riscos:** custo alto; edição precisa manter o id estável do banco e o histórico coerente.
-**Decisão sua:** a edição altera o banco salvo ou cria uma cópia? (sugestão: cria nova versão do mesmo id, guarda a anterior para desfazer.)
+**Decisão tomada:** a edição cria uma nova versão do mesmo id e guarda as anteriores para desfazer (sua aprovação da sugestão).
 
 ## Fase E, 0.8.0: Conteúdo além do texto
 - [ ] Imagens nas questões, guardadas no navegador, com **texto alternativo obrigatório**; limite de tamanho; entram no backup.
@@ -83,4 +83,4 @@ Itens que dependem de você ou de verificação real:
 ---
 
 ## Ponto de retomada
-Última versão publicada: 0.6.1. A 0.6.2 (embaralhar alternativas e cronômetro) está pronta para validar, e fecha a Fase C. Próximo passo: Fase D (0.7.0), que pede uma decisão sua (editar cria nova versão do mesmo id?).
+Última versão publicada: 0.6.2. A 0.7.0 (edição de questões e tema escuro como padrão) está pronta para validar. Próximo passo: Fase E (0.8.0, imagens nas questões), que pede decisões suas (ver a fase).

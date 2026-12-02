@@ -93,7 +93,7 @@ const OpenSchema = z.object({
   maxPoints: z.number().int().positive().default(3),
 });
 
-const QuestionSchema = z.discriminatedUnion("type", [
+export const QuestionSchema = z.discriminatedUnion("type", [
   MultipleChoiceSchema,
   OpenSchema,
 ]);

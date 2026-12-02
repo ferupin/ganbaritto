@@ -11,7 +11,7 @@ const lum = (rgb: string) => {
 };
 
 test.describe("Tema escuro: folha creme, foco suave e changelog em cartões", () => {
-  test("prova no tema escuro: folha creme, barra de revisão escura, sem violações de acessibilidade", async ({ page }) => {
+  test("prova no tema escuro: folha creme, barra de revisão creme, sem violações de acessibilidade", async ({ page }) => {
     await setTheme(page, "dark");
     await page.goto(`/prova?id=${mat.id}`);
     await answerAndFinish(page, qs, [0, 1, 2]);
@@ -25,9 +25,14 @@ test.describe("Tema escuro: folha creme, foco suave e changelog em cartões", ()
     const nav = page.locator(".review-nav");
     await expect(nav).toBeVisible();
     const navBg = await nav.evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(lum(navBg), "a barra de revisão fica escura sobre a folha").toBeLessThan(0.3);
-    // e não se funde com a mesa: precisa ser mais clara que o fundo da página
-    expect(lum(navBg), "a barra de revisão é um degrau mais clara que a mesa").toBeGreaterThan(lum(deskBg) + 0.03);
+    // segue o flutuante da barra de ações do "Criar": kraft creme, claro como a folha
+    expect(lum(navBg), "a barra de revisão é creme, como a barra de ações").toBeGreaterThan(0.6);
+    expect(lum(navBg), "e se destaca da mesa escura").toBeGreaterThan(lum(deskBg) + 0.4);
+    const sameAsActionBar = await page.evaluate(() => {
+      const nav = getComputedStyle(document.querySelector(".review-nav")!);
+      return { top: nav.borderTopWidth, radius: nav.borderTopLeftRadius };
+    });
+    expect(sameAsActionBar).toEqual({ top: "3px", radius: "12px" });
 
     await expectNoA11yViolations(page);
   });
@@ -137,5 +142,39 @@ test.describe("Tema escuro: folha creme, foco suave e changelog em cartões", ()
     await cards.nth(1).locator("summary").click();
     await expect(cards.nth(1)).toHaveJSProperty("open", true);
     await expectNoA11yViolations(page);
+  });
+});
+
+test.describe("Tema padrão e botão de topo", () => {
+  test("quem nunca abriu o app começa no tema escuro", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    const deskBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(lum(deskBg)).toBeLessThan(0.25);
+  });
+
+  test("a escolha de quem mudou para o claro é respeitada", async ({ page }) => {
+    await setTheme(page, "light");
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  });
+
+  test("botão de topo: miolo creme no escuro e laranja no claro", async ({ browser }) => {
+    for (const theme of ["dark", "light"] as const) {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const page = await ctx.newPage();
+      await setTheme(page, theme);
+      await page.goto(`/prova?id=${mat.id}`);
+      const bg = await page.locator(".scroll-top").evaluate((el) => getComputedStyle(el).backgroundColor);
+      const m = bg.match(/\d+/g)!.map(Number);
+      if (theme === "dark") {
+        expect(lum(bg), "miolo creme, como a folha").toBeGreaterThan(0.6);
+      } else {
+        // laranja: vermelho alto, azul bem mais baixo
+        expect(m[0]).toBeGreaterThan(200);
+        expect(m[2]).toBeLessThan(m[0] - 60);
+      }
+      await ctx.close();
+    }
   });
 });
